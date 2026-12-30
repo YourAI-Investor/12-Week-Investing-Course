@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge B02: Paycheck Automator &amp; Save More Tomorrow | Your AI Investor</title>
+<style>
+:root{--bg:#0B1220;--surface:#131C2E;--border:#23324D;--em:#10B981;--em-hi:#34D399;--am:#F59E0B;--sk:#38BDF8;--ivory:#F8FAFC;--text:#E2E8F0;--muted:#94A3B8;--r:12px;--font:"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 90% 0%,rgba(16,185,129,.08),transparent 36%),var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;min-height:100vh}
+a{color:#6EE7B7;text-decoration:none}
+.topbar{background:rgba(11,18,32,.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{color:var(--ivory);font-weight:800;font-size:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--em);color:var(--ivory);text-decoration:none}
+.btn.am{border-color:rgba(245,158,11,.5);color:#FCD34D}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 44px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--em);text-transform:uppercase;margin-bottom:6px}
+h1{font-size:clamp(22px,3vw,30px);color:var(--ivory);font-weight:850;margin-bottom:6px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.ct{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--ivory);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}
+.field{margin-bottom:12px}
+label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#CBD5E1;margin-bottom:4px}
+input[type=number],input[type=range]{width:100%}
+input[type=number]{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--ivory);padding:8px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.kl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kv{font-size:21px;font-weight:850;font-family:var(--mono);color:var(--ivory);margin-top:2px}
+.kv.em{color:var(--em-hi)}.kv.am{color:var(--am)}.kv.sk{color:var(--sk)}
+.bar-wrap{height:24px;border-radius:8px;overflow:hidden;display:flex;border:1px solid var(--border);margin:10px 0}
+.seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#052E16;overflow:hidden;white-space:nowrap}
+svg{width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(16,185,129,.15);color:#6EE7B7;border:1px solid rgba(16,185,129,.4)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../Course/index.html">▲ YOUR AI INVESTOR</a>
+  <nav class="nav">
+    <a class="btn" href="../B01_Emergency_Debt_Tax_Gate/b01_debt_shield_tax_router.html">← B01</a>
+    <a class="btn" href="../../Course/index.html">Season 1 Hub</a>
+    <a class="btn" href="../../AI-Lab/index.html">Season 2 AI Lab →</a>
+    <a class="btn am" href="B02_Paycheck_Automation_Blueprint.pdf" target="_blank">1-Page PDF</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="eyebrow">Bridge Week 2 (B02) • Zero-to-Ready Gate</div>
+  <h1>Paycheck Automator &amp; Save More Tomorrow Simulator</h1>
+  <p class="sub">Route your paycheck automatically on Day 1 and watch how auto-escalating +1%–2% from each annual raise transforms 30-year wealth without feeling like a pay cut.</p>
+
+  <section class="card">
+    <div class="ct">1. Monthly Take-Home Auto-Router</div>
+    <div class="grid2">
+      <div>
+        <div class="field"><label>Monthly Take-Home Pay ($ / €)</label><input id="pay" type="number" value="4000" min="500" step="100"></div>
+        <div class="field"><label>Fixed Essentials (%) <span id="fixLbl">55%</span></label><input id="fix" type="range" min="30" max="75" value="55"></div>
+        <div class="field"><label>Starting Auto-Invest (%) <span id="invLbl">10%</span></label><input id="inv" type="range" min="3" max="45" value="10"></div>
+        <div class="field"><label>Shield / Extra Debt Payoff (%) <span id="shLbl">10%</span></label><input id="sh" type="range" min="0" max="30" value="10"></div>
+      </div>
+      <div>
+        <div class="kpis">
+          <div class="kpi"><div class="kl">Fixed Bills</div><div class="kv sk" id="kFix">$0</div></div>
+          <div class="kpi"><div class="kl">Auto-Invest (Day 2)</div><div class="kv em" id="kInv">$0</div></div>
+          <div class="kpi"><div class="kl">Shield / Debt</div><div class="kv am" id="kSh">$0</div></div>
+          <div class="kpi"><div class="kl">Guilt-Free Spend</div><div class="kv" id="kFree">$0</div></div>
+        </div>
+        <div class="bar-wrap" id="bar"></div>
+        <p style="font-size:12.5px;color:#94A3B8" id="freeMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="ct">2. Save More Tomorrow (Thaler) — 30-Yr Impact</div>
+      <div class="field"><label>Annual Raise Step-Up to Investing (%) <span id="stepLbl">+1.5%/yr</span></label><input id="step" type="range" min="0" max="4" step="0.5" value="1.5"></div>
+      <div class="field"><label>Cap Auto-Invest Rate At (%) <span id="capLbl">25%</span></label><input id="cap" type="range" min="10" max="50" value="25"></div>
+      <div class="field"><label>Annual Nominal Return (%) <span id="retLbl">8.0%</span></label><input id="ret" type="range" min="4" max="12" step="0.5" value="8"></div>
+      <div class="field"><label>Annual Salary Growth (%) <span id="salLbl">3.0%</span></label><input id="sal" type="range" min="0" max="7" step="0.5" value="3"></div>
+      <div class="kpis">
+        <div class="kpi"><div class="kl">Static Rate (30 Yrs)</div><div class="kv am" id="sStat">$0</div></div>
+        <div class="kpi"><div class="kl">Save More Tomorrow</div><div class="kv em" id="sEsc">$0</div></div>
+        <div class="kpi"><div class="kl">Extra Wealth Created</div><div class="kv em" id="sDiff">$0</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="ct">30-Year Compounding Curve (Static vs. Auto-Escalate)</div>
+      <svg id="chart" viewBox="0 0 540 270"></svg>
+      <p style="font-size:11.5px;color:#94A3B8;margin-top:8px">Illustrative constant-return projection for educational learning only.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="ct">3. Choose Your Default Portfolio Track</div>
+    <div class="grid2">
+      <div style="background:var(--bg);border:1px solid rgba(16,185,129,.45);border-radius:10px;padding:14px">
+        <span class="badge">DEFAULT • A+ FINAL DESTINATION</span>
+        <h3 style="color:#F8FAFC;margin:8px 0 4px">Track A: 100% Global Index Fortress (0% Scout)</h3>
+        <p style="color:#CBD5E1;font-size:13px">One low-fee total-world equity ETF (0.03%–0.22% TER) + age-appropriate bond/Treasury ballast. Self-cleansing, tax-efficient, ~15 minutes/year upkeep. Recommended by Bogle, Fama, Collins, Swensen &amp; Felix.</p>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <span class="badge" style="background:rgba(245,158,11,.15);color:#FCD34D;border-color:rgba(245,158,11,.4)">OPTIONAL • AFTER 3+ MONTHS AUTOMATED</span>
+        <h3 style="color:#F8FAFC;margin:8px 0 4px">Track B: 85–90% Core + 10–15% Scout Sleeve</h3>
+        <p style="color:#CBD5E1;font-size:13px">Keep your Core Fortress untouched. Only apply Season 2 Zero-Trust AI Lab tools inside a capped 10%–15% Scout Sleeve (max 3%–5% per single stock).</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+function run(){
+  const pay = Math.max(100, +document.getElementById("pay").value || 0);
+  const fix = +document.getElementById("fix").value;
+  const inv = +document.getElementById("inv").value;
+  const sh = +document.getElementById("sh").value;
+  const free = Math.max(0, 100 - fix - inv - sh);
+  document.getElementById("fixLbl").textContent = fix + "%";
+  document.getElementById("invLbl").textContent = inv + "%";
+  document.getElementById("shLbl").textContent = sh + "%";
+  document.getElementById("kFix").textContent = fmt(pay * fix / 100);
+  document.getElementById("kInv").textContent = fmt(pay * inv / 100);
+  document.getElementById("kSh").textContent = fmt(pay * sh / 100);
+  document.getElementById("kFree").textContent = fmt(pay * free / 100);
+  document.getElementById("bar").innerHTML =
+    `<div class="seg" style="width:${fix}%;background:#38BDF8">${fix>=10?'Bills '+fix+'%':''}</div>`+
+    `<div class="seg" style="width:${inv}%;background:#10B981">${inv>=10?'Invest '+inv+'%':''}</div>`+
+    `<div class="seg" style="width:${sh}%;background:#F59E0B">${sh>=10?'Shield '+sh+'%':''}</div>`+
+    `<div class="seg" style="width:${free}%;background:#CBD5E1">${free>=10?'Free '+free+'%':''}</div>`;
+  document.getElementById("freeMsg").textContent = fix+inv+sh > 100 ? "Warning: allocations exceed 100% — reduce one slider." : "Every euro/dollar left in Guilt-Free Spend ("+fmt(pay*free/100)+"/mo) requires zero budgeting guilt.";
+
+  const step = +document.getElementById("step").value;
+  const cap = Math.max(inv, +document.getElementById("cap").value);
+  const ret = +document.getElementById("ret").value / 100;
+  const salG = +document.getElementById("sal").value / 100;
+  document.getElementById("stepLbl").textContent = "+" + step.toFixed(1) + "%/yr";
+  document.getElementById("capLbl").textContent = cap + "%";
+  document.getElementById("retLbl").textContent = (ret*100).toFixed(1) + "%";
+  document.getElementById("salLbl").textContent = (salG*100).toFixed(1) + "%";
+
+  const sArr = [0], eArr = [0];
+  let bS = 0, bE = 0, annPay = pay * 12, rateE = inv / 100;
+  for(let y = 1; y <= 30; y++){
+    bS = bS * (1 + ret) + annPay * (inv / 100);
+    bE = bE * (1 + ret) + annPay * rateE;
+    sArr.push(bS); eArr.push(bE);
+    annPay *= (1 + salG);
+    rateE = Math.min(cap / 100, rateE + step / 100);
+  }
+  document.getElementById("sStat").textContent = fmt(bS);
+  document.getElementById("sEsc").textContent = fmt(bE);
+  document.getElementById("sDiff").textContent = "+" + fmt(bE - bS);
+
+  const maxV = Math.max(1, bE) * 1.08;
+  const px = y => 48 + y * (474 / 30);
+  const py = v => 235 - (v / maxV) * 205;
+  const path = arr => arr.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+','+py(v).toFixed(1)).join(' ');
+  const grid = [0,0.25,0.5,0.75,1].map(f => {
+    const yy = py(maxV*f).toFixed(1);
+    return `<line x1="48" y1="${yy}" x2="522" y2="${yy}" stroke="#23324D" stroke-dasharray="3,3"/><text x="42" y="${+yy+4}" fill="#94A3B8" font-size="9" text-anchor="end">$${Math.round(maxV*f/1000)}k</text>`;
+  }).join('');
+  document.getElementById("chart").innerHTML = grid +
+    `<path d="${path(sArr)}" fill="none" stroke="#F59E0B" stroke-width="2.5"/>` +
+    `<path d="${path(eArr)}" fill="none" stroke="#10B981" stroke-width="3"/>` +
+    `<text x="58" y="22" fill="#10B981" font-size="11" font-weight="700">● Save More Tomorrow (${fmt(bE)})</text>` +
+    `<text x="290" y="22" fill="#F59E0B" font-size="11" font-weight="700">● Static ${inv}% (${fmt(bS)})</text>` +
+    `<text x="48" y="255" fill="#94A3B8" font-size="9">Yr 0</text><text x="280" y="255" fill="#94A3B8" font-size="9" text-anchor="middle">Yr 15</text><text x="522" y="255" fill="#94A3B8" font-size="9" text-anchor="end">Yr 30</text>`;
+}
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", run));
+run();
+</script>
+</body>
+</html>

@@ -13,5 +13,10 @@ Loaded-Coin Kelly sim, Drawdown table & Conviction Tier caps.
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> **Half-Kelly Estimation-Error Warning:** Plugging guessed probabilities into Kelly causes silent over-betting (Taleb, Thorp, Buffett, Housel, Ben Carlson). Default to flat **`1%–3%` max thesis loss** / **`3%–5%` Scout cap**.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*

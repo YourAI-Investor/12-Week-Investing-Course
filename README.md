@@ -1,15 +1,18 @@
-# The 12-Week Investing Course — Free Companion Toolkit
+# Your AI Investor — Free Course Toolkit (Seasons 1, Bridge & Season 2 AI Lab)
 
-Free interactive calculators, 1-page printable PDF cheat sheets, a live-formula **$10,000 Sandbox Portfolio Excel workbook**, and the 13-page Master Field Manual for the **[@yourai-investors](https://www.youtube.com/@yourai-investors)** YouTube course.
+Free interactive calculators, printable 1-page PDF cheat sheets, live-formula Excel workbooks, deterministic Python tie-out scripts, and Zero-Trust AI prompts for **[@yourai-investors](https://www.youtube.com/@yourai-investors)**.
 
-## Quick Downloads & Live Hub
+## Live Hubs & Core Downloads
 
-- **Open Live Course Hub (All 12 Interactive Calculators):** [https://yourai-investor.github.io/12-Week-Investing-Course/](https://yourai-investor.github.io/12-Week-Investing-Course/)
-- **Excel Workbook (Live Formulas, Charts, Zero Macros):** [Download `Your_AI_Investor_Sandbox_Portfolio.xlsx`](Course/Your_AI_Investor_Sandbox_Portfolio.xlsx)
-- **Plain CSV Tracker (Google Sheets / Numbers):** [Download `sandbox_portfolio_tracker.csv`](Course/sandbox_portfolio_tracker.csv)
-- **Master 13-Page Field Manual PDF:** [Download `Your_AI_Investor_12Week_Field_Manual.pdf`](Course/Your_AI_Investor_12Week_Field_Manual.pdf)
+- **Season 1 Hub (12-Week Investing Course):** [https://yourai-investor.github.io/12-Week-Investing-Course/Course/](https://yourai-investor.github.io/12-Week-Investing-Course/Course/)
+- **Bridge Gate (B01–B02 Zero-to-Ready):** [B01 Shield/Debt/Tax](https://yourai-investor.github.io/12-Week-Investing-Course/Bridge/B01_Emergency_Debt_Tax_Gate/b01_debt_shield_tax_router.html) · [B02 Paycheck Automator](https://yourai-investor.github.io/12-Week-Investing-Course/Bridge/B02_Paycheck_Automation_Index_Fortress/b02_paycheck_automator_save_more.html)
+- **Season 2 Hub (Zero-Trust AI Investing Lab):** [https://yourai-investor.github.io/12-Week-Investing-Course/AI-Lab/](https://yourai-investor.github.io/12-Week-Investing-Course/AI-Lab/)
+- **Season 1 Errata PDF (Top-100 Investor Audit Patch):** [Season1_Errata_Top100_Addendum.pdf](Course/Season1_Errata_Top100_Addendum.pdf)
+- **Sandbox Excel Workbook (`.xlsx`):** [Your_AI_Investor_Sandbox_Portfolio.xlsx](Course/Your_AI_Investor_Sandbox_Portfolio.xlsx)
+- **Season 2 Deterministic Tie-Out Workbook (`.xlsx`):** [AI_Lab_Deterministic_TieOut.xlsx](AI-Lab/03_Python_Excel_TieOut/AI_Lab_Deterministic_TieOut.xlsx)
+- **Master 13-Page Field Manual PDF:** [Your_AI_Investor_12Week_Field_Manual.pdf](Course/Your_AI_Investor_12Week_Field_Manual.pdf)
 
-## Weekly Course Folders (`Course/Week-01` – `Week-12`)
+## Season 1 Weekly Folders (`Course/Week-01` – `Week-12`)
 
 | Week | Topic & Folder | YouTube Lesson | Live Calculator | 1-Page PDF |
 | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +28,16 @@ Free interactive calculators, 1-page printable PDF cheat sheets, a live-formula 
 | **W10** | [Decision Journal & Pre-Mortem](Course/Week-10/README.md) | [Watch](https://www.youtube.com/watch?v=66u3Asm4wPI) | [Open Calculator](https://yourai-investor.github.io/12-Week-Investing-Course/Course/Week-10/w10_decision_journal_premortem.html) | [PDF](Course/Week-10/W10_10_Investor_Biases_AntiPanic_Card.pdf) |
 | **W11** | [Fee Drag & Rebalancer](Course/Week-11/README.md) | [Watch](https://www.youtube.com/watch?v=t8HN5ZX9g8E) | [Open Calculator](https://yourai-investor.github.io/12-Week-Investing-Course/Course/Week-11/w11_fee_drag_rebalancer.html) | [PDF](Course/Week-11/W11_Core_Satellite_Sell_Discipline.pdf) |
 | **W12** | [Crisis Stress-Test & IPS](Course/Week-12/README.md) | [Watch](https://www.youtube.com/watch?v=UYcV1qCbztk) | [Open Calculator](https://yourai-investor.github.io/12-Week-Investing-Course/Course/Week-12/w12_crisis_stress_tester_ips.html) | [PDF](Course/Week-12/W12_Personal_IPS_Investment_Memo.pdf) |
+
+## Bridge Gate (`Bridge/`) & Season 2 (`AI-Lab/`)
+
+- **Bridge B01:** [Emergency Shield, Debt Kill Order & Global Tax Wrappers](Bridge/B01_Emergency_Debt_Tax_Gate/README.md)
+- **Bridge B02:** [Autopilot Paycheck & 100% Index Fortress](Bridge/B02_Paycheck_Automation_Index_Fortress/README.md)
+- **AI-Lab `01`:** [5-Filing Zero-Trust LLM Eval Harness](AI-Lab/01_Eval_Harness/README.md)
+- **AI-Lab `02`:** [6 Copy-Paste Mega-Prompts](AI-Lab/02_Mega_Prompts/01_junior_analyst_triage_prompt.md)
+- **AI-Lab `03`:** [Deterministic Python & Excel Tie-Out](AI-Lab/03_Python_Excel_TieOut/README.md)
+- **AI-Lab `04`:** [Whole-Portfolio Hygiene Auditor (For 100% Indexers!)](AI-Lab/04_Portfolio_Hygiene_Audit/README.md)
+- **AI-Lab `05`:** [Red-Line Policy, Deepfake Scam Defense & IC Memory](AI-Lab/05_Red_Line_Policy_and_Memory/README.md)
 
 ## Disclaimer
 

@@ -13,5 +13,10 @@
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> Check **ex-US global diversification**, **Mag-7 concentration**, and **after-tax real returns** (capital-gains deferral). **Track A (`100%` Global Low-Fee Index Fortress, `0%` Scout)** is an A+ final destination.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*

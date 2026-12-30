@@ -13,5 +13,10 @@ Enter 8 numbers to spot margins, FCF conversion & red flags.
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> Add a **5-minute `DEF 14A` proxy & footnote audit**: insider ownership, comp metrics, SBC dilution vs. buybacks, depreciation useful-life changes, and vendor-financed receivables.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*

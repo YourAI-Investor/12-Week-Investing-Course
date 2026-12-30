@@ -1,0 +1,6 @@
+Ticker,Label,Value_USD,ER_Pct,Target_Pct,Est_Mag7_Pct,Bucket
+VTI,US Total Market ETF,4500,0.03,45,28,Core
+QQQM,Nasdaq-100 ETF (Overlap Check),1500,0.15,10,48,Core
+VXUS,Total Intl Stock ETF,2000,0.07,25,0,Core
+SGOV,0-3 Mo US Treasury ETF,1200,0.09,12,0,Core
+HIGH-FEE,Legacy Active Fund Example,800,1.05,8,22,Legacy

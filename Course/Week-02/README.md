@@ -13,5 +13,10 @@ Classify the macro regime using 4 live indicators.
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> Macro *Four Seasons* is a **descriptive risk map, NOT a market-timing switch** (Buffett, Lynch, Fama, Bogle, Felix, Swensen). Stress-test balance *before* storms — never jump in and out on headlines.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*

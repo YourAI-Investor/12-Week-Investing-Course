@@ -13,5 +13,10 @@ Score 0–100 across 5 moats & ROIC with live SVG radar chart.
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> Moats move dynamically — check **Trend (`Widening / Stable / Eroding`)**, separate goodwill switching costs from "hostage" lock-in, flag **AI thin-wrapper risk**, and note expensed R&D/IP.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*

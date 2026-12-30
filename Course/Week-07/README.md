@@ -13,5 +13,10 @@ Solve market-implied FCF growth rate & Bear/Base/Bull MoS.
 - **Plain CSV Tracker:** [sandbox_portfolio_tracker.csv](../sandbox_portfolio_tracker.csv)
 - **All 12 Weeks Hub:** [Course/index.html](../index.html)
 
+## Top-100 Investor Audit Addendum
+
+> Tag Lynch's 6 stock categories, verify `ROIC vs. WACC`, check `CAPE` market temperature, and use a bold **Too Hard Pile** checkbox.  
+> See full 1-page addendum: [Season1_Errata_Top100_Addendum.pdf](../Season1_Errata_Top100_Addendum.pdf)
+
 ---
 *Educational content only — not personalized financial, investment, tax, or legal advice.*
