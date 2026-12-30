@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W09 — Position Sizing & Drawdown Calculator | Your AI Investor</title>
+<style>
+:root {
+  --bg: #0B1220;
+  --surface: #131C2E;
+  --surface-2: #18233A;
+  --border: #23324D;
+  --border-hi: #334A70;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245,158,11,0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239,68,68,0.14);
+  --sky: #38BDF8;
+  --ivory: #F8FAFC;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --radius: 12px;
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
+    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+a { color: #6EE7B7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.topbar {
+  background: rgba(11,18,32,0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+.topbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
+.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
+.nav-btn.primary:hover { background: #34D399; }
+.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+  flex: 1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
+h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 960px) {
+  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .k-val.em { color: var(--emerald); }
+.kpi .k-val.am { color: var(--amber); }
+.kpi .k-val.cr { color: #F87171; }
+.kpi .k-val.sk { color: var(--sky); }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--emerald); }
+.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
+.btn.em:hover { background: #34D399; }
+.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
+.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+.btn.sm { padding: 4px 9px; font-size: 11.5px; }
+.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 8px 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-hi);
+  background: rgba(11,18,32,0.5);
+}
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(35,50,77,0.65);
+  vertical-align: top;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+.pos { color: #34D399; font-weight: 700; }
+.warn { color: #FBBF24; font-weight: 700; }
+.neg { color: #F87171; font-weight: 700; }
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-top: 8px;
+}
+.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
+.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
+.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
+.chart-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11,18,32,0.85);
+  padding: 14px 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.footer-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media print {
+  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
+  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
+</svg><span>YOUR AI INVESTOR</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">Course Hub</a>
+      <a class="nav-btn" href="../Week-08/w08_dividend_bond_simulator.html">← W08</a>
+      <a class="nav-btn" href="../Week-10/w10_decision_journal_premortem.html">W10 →</a>
+      <a class="nav-btn warn" href="W09_Never_Blow_Up_Risk_Playbook.pdf" target="_blank">PDF Sheet</a>
+      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Act III • Valuation & Risk</span> <span class="pill pill-sl mono">W09/W12</span></div>
+      <h1>Position Sizing & Drawdown Calculator</h1>
+      <p class="subtitle">Experience the Loaded-Coin Kelly sizing rule, explore asymmetric drawdown recovery math, and enforce hard Conviction Tier portfolio caps.</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+    </div>
+  </section>
+  
+    <div class="grid-sidebar">
+      <section class="card">
+        <div class="card-title">1. Loaded-Coin Kelly Simulator</div>
+        <div class="field"><label>Win Probability (%) <span class="val" id="vWp">60%</span></label><input type="range" id="kWp" min="40" max="80" value="60"></div>
+        <div class="field"><label>Win Payout Ratio (b : 1) <span class="val" id="vB">1.0×</span></label><input type="range" id="kB" min="0.5" max="3.0" step="0.1" value="1.0"></div>
+        <div class="field"><label>Your Bet Fraction (%) <span class="val" id="vBet">10%</span></label><input type="range" id="kBet" min="1" max="95" value="10"></div>
+        <div class="btn-row">
+          <button type="button" class="btn em sm" id="reFlip">Run 100 New Flips</button>
+          <button type="button" class="btn sm" id="setQuarter">Use ¼-Kelly</button>
+          <button type="button" class="btn cr sm" id="setOver">Test Overbet (60%)</button>
+        </div>
+        <div style="border-top:1px solid #23324D;margin-top:14px;padding-top:12px;">
+          <div class="card-title" style="margin-bottom:8px;">2. Conviction Tier Cap Planner</div>
+          <div class="field"><label>Total Portfolio ($)</label><input type="number" id="pTotal" value="10000" step="1000"></div>
+          <div class="field"><label>Conviction Tier</label>
+            <select id="pTier">
+              <option value="0.08">Tier 1: High-Conviction Moat (8% cap)</option>
+              <option value="0.05" selected>Tier 2: Standard Quality (5% cap)</option>
+              <option value="0.02">Tier 3: Speculative / Turnaround (2% cap)</option>
+            </select>
+          </div>
+          <div class="field"><label>Max Portfolio Hit Allowed (%) <span class="val" id="vRisk">1.5%</span></label><input type="range" id="pRisk" min="0.25" max="5" step="0.25" value="1.5"></div>
+          <div class="field"><label>Thesis-Wrong Drawdown (%) <span class="val" id="vStop">35%</span></label><input type="range" id="pStop" min="10" max="80" step="5" value="35"></div>
+        </div>
+      </section>
+
+      <div>
+        <div class="kpi-grid" id="kpis"></div>
+        <section class="card" style="margin-bottom:16px;">
+          <div class="card-title">100-Flip Wealth Path: Your Bet vs. ¼-Kelly (Starting $10,000, Log Scale)</div>
+          <div class="chart-wrap"><svg id="coinSvg" viewBox="0 0 720 235"></svg></div>
+          <div class="legend"><span><i class="swatch" style="background:#F59E0B"></i>Your Bet Fraction</span><span><i class="swatch" style="background:#10B981"></i>Quarter-Kelly (Survival Optimal)</span></div>
+        </section>
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-title">Drawdown Recovery Table</div>
+            <div id="ddTbl"></div>
+          </section>
+          <section class="card">
+            <div class="card-title">Recommended Position Size</div>
+            <div id="sizeCard"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
+    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+  </div>
+</footer>
+<script>
+
+    let flips = [];
+    function genFlips(p) {
+      flips = Array.from({ length: 100 }, () => Math.random() < p ? 1 : -1);
+    }
+    function runSim(frac, b) {
+      const pts = [10000];
+      let w = 10000;
+      for (const f of flips) {
+        w = f > 0 ? w * (1 + frac * b) : w * (1 - frac);
+        w = Math.max(1, w);
+        pts.push(w);
+      }
+      return pts;
+    }
+
+    function update() {
+      const p = Number(kWp.value) / 100;
+      const b = Number(kB.value);
+      const bet = Number(kBet.value) / 100;
+      const kelly = Math.max(0, (b * p - (1 - p)) / b);
+      const qKelly = kelly * 0.25;
+      vWp.textContent = Math.round(p * 100) + '%';
+      vB.textContent = b.toFixed(1) + '×';
+      vBet.textContent = Math.round(bet * 100) + '%';
+
+      const mine = runSim(bet, b);
+      const safe = runSim(qKelly, b);
+      const ev = p * b - (1 - p);
+
+      const port = Math.max(100, Number(pTotal.value) || 10000);
+      const tierCap = Number(pTier.value);
+      const riskPct = Number(pRisk.value) / 100;
+      const stopPct = Number(pStop.value) / 100;
+      vRisk.textContent = (riskPct * 100).toFixed(2) + '%';
+      vStop.textContent = Math.round(stopPct * 100) + '%';
+
+      const riskSize = (port * riskPct) / stopPct;
+      const capSize = port * tierCap;
+      const finalSize = Math.min(riskSize, capSize);
+
+      kpis.innerHTML = `
+        <div class="kpi"><div class="k-lbl">Full Kelly Fraction</div><div class="k-val am">${(kelly*100).toFixed(1)}%</div><div class="k-sub">¼-Kelly safe: ${(qKelly*100).toFixed(1)}%</div></div>
+        <div class="kpi"><div class="k-lbl">Edge (EV per $1 Bet)</div><div class="k-val ${ev>0?'em':'cr'}">${ev>=0?'+':''}${(ev*100).toFixed(1)}¢</div><div class="k-sub">${bet>kelly*1.2?'OVERBET WARNING!':'Controlled sizing'}</div></div>
+        <div class="kpi"><div class="k-lbl">Your 100-Flip End</div><div class="k-val ${mine[100]>=10000?'em':'cr'}">$${Math.round(mine[100]).toLocaleString()}</div><div class="k-sub">vs ¼-Kelly: $${Math.round(safe[100]).toLocaleString()}</div></div>
+        <div class="kpi"><div class="k-lbl">Max Safe Position $</div><div class="k-val sk">$${Math.round(finalSize).toLocaleString()}</div><div class="k-sub">${(finalSize/port*100).toFixed(1)}% of portfolio</div></div>
+      `;
+
+      const logs = [...mine, ...safe].map(v => Math.log10(v));
+      const minL = Math.min(...logs, 2), maxL = Math.max(...logs, 5);
+      const pl = 62, pr = 18, pt = 14, pb = 28, W = 720, H = 235, pw = W-pl-pr, ph = H-pt-pb;
+      const x = i => pl + (i / 100) * pw;
+      const y = v => pt + ph - ((Math.log10(v) - minL) / Math.max(0.5, maxL - minL)) * ph;
+      let out = '';
+      for (let e = Math.ceil(minL); e <= Math.floor(maxL); e++) {
+        const val = Math.pow(10, e);
+        const yp = y(val);
+        out += `<line x1="${pl}" y1="${yp}" x2="${W-pr}" y2="${yp}" stroke="#1E293B"/>`;
+        const lbl = val >= 1e6 ? '$' + (val/1e6).toFixed(0) + 'M' : val >= 1000 ? '$' + (val/1000).toFixed(0) + 'k' : '$' + val;
+        out += `<text x="${pl-7}" y="${yp+4}" text-anchor="end" font-size="10" fill="#94A3B8" font-family="SF Mono,Menlo,monospace">${lbl}</text>`;
+      }
+      out += `<line x1="${pl}" y1="${y(10000)}" x2="${W-pr}" y2="${y(10000)}" stroke="#475569" stroke-dasharray="3,3"/>`;
+      out += `<polyline points="${safe.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="#10B981" stroke-width="2.6"/>`;
+      out += `<polyline points="${mine.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="#F59E0B" stroke-width="2.2"/>`;
+      coinSvg.innerHTML = out;
+
+      const losses = [10, 20, 30, 40, 50, 60, 75, 90];
+      ddTbl.innerHTML = '<table><thead><tr><th>Loss</th><th class="num">Gain to Break Even</th><th class="num">Pain Ratio</th></tr></thead><tbody>' +
+        losses.map(l => {
+          const g = (1 / (1 - l/100) - 1) * 100;
+          const hl = Math.abs(l - stopPct*100) < 5 ? ' style="background:rgba(245,158,11,0.14);"' : '';
+          return `<tr${hl}><td class="neg"><strong>-${l}%</strong></td><td class="num"><strong>+${g.toFixed(0)}%</strong></td><td class="num">${(g/l).toFixed(1)}×</td></tr>`;
+        }).join('') + '</tbody></table>';
+
+      sizeCard.innerHTML = `
+        <div class="alert em" style="margin-top:0;">
+          <strong>Binding Position Size:</strong> <span class="mono" style="font-size:17px;">$${Math.round(finalSize).toLocaleString()}</span> (${(finalSize/port*100).toFixed(1)}%)
+          <p style="margin-top:5px;font-size:12px;">By Risk Budget: <strong>$${Math.round(riskSize).toLocaleString()}</strong> | By Tier Cap: <strong>$${Math.round(capSize).toLocaleString()}</strong>. Always take the <em>smaller</em> number!</p>
+        </div>
+        <div class="alert ${bet>kelly?'cr':'am'}">
+          <strong>Worst-Case Hit If Wrong (-${Math.round(stopPct*100)}%):</strong> -$${Math.round(finalSize*stopPct).toLocaleString()} (-${(finalSize*stopPct/port*100).toFixed(2)}% of total portfolio).<br>
+          ${bet > kelly ? 'Warning: Your coin bet exceeds Full Kelly — overbetting raises ruin risk with lower long-run compounding!' : 'Tip: Real-world odds are uncertain, so stick to ¼-Kelly or lower.'}
+        </div>
+      `;
+    }
+
+    const ids = ['kWp','kB','kBet','vWp','vB','vBet','pTotal','pTier','pRisk','pStop','vRisk','vStop','kpis','coinSvg','ddTbl','sizeCard'];
+    const [kWp,kB,kBet,vWp,vB,vBet,pTotal,pTier,pRisk,pStop,vRisk,vStop,kpis,coinSvg,ddTbl,sizeCard] = ids.map(id => document.getElementById(id));
+    genFlips(0.60);
+    document.getElementById('reFlip').addEventListener('click', () => { genFlips(Number(kWp.value)/100); update(); });
+    document.getElementById('setQuarter').addEventListener('click', () => {
+      const p = Number(kWp.value)/100, b = Number(kB.value);
+      const qk = Math.max(1, Math.round(Math.max(0,(b*p-(1-p))/b)*25));
+      kBet.value = qk; update();
+    });
+    document.getElementById('setOver').addEventListener('click', () => { kBet.value = 60; update(); });
+    kWp.addEventListener('input', () => { genFlips(Number(kWp.value)/100); update(); });
+    [kB,kBet,pTotal,pTier,pRisk,pStop].forEach(el => el.addEventListener('input', update));
+    update();
+    
+</script>
+</body>
+</html>

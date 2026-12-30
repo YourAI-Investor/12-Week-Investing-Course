@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W08 — Dividend Snowball & Bond Duration Simulator | Your AI Investor</title>
+<style>
+:root {
+  --bg: #0B1220;
+  --surface: #131C2E;
+  --surface-2: #18233A;
+  --border: #23324D;
+  --border-hi: #334A70;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245,158,11,0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239,68,68,0.14);
+  --sky: #38BDF8;
+  --ivory: #F8FAFC;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --radius: 12px;
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
+    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+a { color: #6EE7B7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.topbar {
+  background: rgba(11,18,32,0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+.topbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
+.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
+.nav-btn.primary:hover { background: #34D399; }
+.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+  flex: 1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
+h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 960px) {
+  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .k-val.em { color: var(--emerald); }
+.kpi .k-val.am { color: var(--amber); }
+.kpi .k-val.cr { color: #F87171; }
+.kpi .k-val.sk { color: var(--sky); }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--emerald); }
+.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
+.btn.em:hover { background: #34D399; }
+.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
+.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+.btn.sm { padding: 4px 9px; font-size: 11.5px; }
+.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 8px 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-hi);
+  background: rgba(11,18,32,0.5);
+}
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(35,50,77,0.65);
+  vertical-align: top;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+.pos { color: #34D399; font-weight: 700; }
+.warn { color: #FBBF24; font-weight: 700; }
+.neg { color: #F87171; font-weight: 700; }
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-top: 8px;
+}
+.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
+.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
+.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
+.chart-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11,18,32,0.85);
+  padding: 14px 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.footer-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media print {
+  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
+  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
+</svg><span>YOUR AI INVESTOR</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">Course Hub</a>
+      <a class="nav-btn" href="../Week-07/w07_reverse_dcf_calculator.html">← W07</a>
+      <a class="nav-btn" href="../Week-09/w09_position_sizing_drawdown_calc.html">W09 →</a>
+      <a class="nav-btn warn" href="W08_CashFlow_FixedIncome_Survival_Guide.pdf" target="_blank">PDF Sheet</a>
+      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Act III • Valuation & Risk</span> <span class="pill pill-sl mono">W08/W12</span></div>
+      <h1>Dividend Snowball & Bond Duration Simulator</h1>
+      <p class="subtitle">Compare an 8% yield trap against a 2.5% dividend grower over 20 years — and stress-test bond portfolios against interest rate shocks.</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+    </div>
+  </section>
+  
+    <div class="tabs">
+      <button type="button" class="btn active" id="tabDiv">1. Dividend Snowball (20-Yr Yield-on-Cost)</button>
+      <button type="button" class="btn" id="tabBond">2. Bond Duration Rate-Shock Calculator</button>
+    </div>
+
+    <div id="panelDiv" class="grid-sidebar">
+      <section class="card">
+        <div class="card-title">Trap vs. Grower Inputs</div>
+        <div class="field"><label>Initial Investment ($)</label><input type="number" id="dvAmt" value="10000" step="1000"></div>
+        <div style="border-top:1px solid #23324D;padding-top:8px;margin-top:8px;">
+          <div style="font-size:11px;color:#F87171;font-weight:700;margin-bottom:5px;">HIGH-YIELD TRAP</div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field"><label>Start Yield %</label><input type="number" id="trY" value="8.0" step="0.5"></div>
+            <div class="field"><label>Div Growth %</label><input type="number" id="trG" value="0.5" step="0.5"></div>
+          </div>
+          <div class="field"><label>Dividend Cut in Yr 6 (%)</label><input type="range" id="trCut" min="0" max="70" value="40"><span class="note">Cut severity: <strong id="vCut">40%</strong></span></div>
+        </div>
+        <div style="border-top:1px solid #23324D;padding-top:8px;margin-top:8px;">
+          <div style="font-size:11px;color:#10B981;font-weight:700;margin-bottom:5px;">QUALITY DIVIDEND GROWER</div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field"><label>Start Yield %</label><input type="number" id="grY" value="2.5" step="0.25"></div>
+            <div class="field"><label>Div Growth %</label><input type="number" id="grG" value="10.0" step="0.5"></div>
+          </div>
+          <div class="field"><label style="justify-content:flex-start;gap:8px;"><input type="checkbox" id="dripOn" checked style="width:auto;"> Reinvest Dividends (DRIP)</label></div>
+        </div>
+      </section>
+      <div>
+        <div class="kpi-grid" id="divKpis"></div>
+        <section class="card" style="margin-bottom:16px;">
+          <div class="card-title">20-Year Annual Dividend Income ($)</div>
+          <div class="chart-wrap"><svg id="divSvg" viewBox="0 0 720 260"></svg></div>
+          <div class="legend"><span><i class="swatch" style="background:#EF4444"></i>High-Yield Trap</span><span><i class="swatch" style="background:#10B981"></i>Quality Dividend Grower</span></div>
+        </section>
+        <section class="card">
+          <div class="card-title">Income &amp; Yield-on-Cost Milestones</div>
+          <div class="table-scroll"><table id="divTbl"></table></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="panelBond" class="grid-sidebar" style="display:none;">
+      <section class="card">
+        <div class="card-title">Bond Rate-Shock Parameters</div>
+        <div class="field"><label>Bond Portfolio Value ($)</label><input type="number" id="bVal" value="10000" step="1000"></div>
+        <div class="field"><label>Yield to Maturity (%)</label><input type="number" id="bYtm" value="4.5" step="0.1"></div>
+        <div class="field"><label>Modified Duration (Yrs) <span class="val" id="vDur">8.5 yrs</span></label><input type="range" id="bDur" min="0.5" max="22" step="0.5" value="8.5"></div>
+        <div class="field"><label>Convexity Approx (optional) <span class="val" id="vConv">80</span></label><input type="range" id="bConv" min="0" max="400" step="10" value="80"></div>
+        <div class="field"><label>Interest Rate Shock (bps) <span class="val" id="vShock">+150 bps</span></label><input type="range" id="bShock" min="-300" max="300" step="25" value="150"></div>
+        <p class="note">Formula: <strong>ΔP/P ≈ −D × Δy + ½ × Convexity × (Δy)²</strong>. Long-duration bonds fall sharply when inflation forces rates higher!</p>
+      </section>
+      <div>
+        <div class="kpi-grid" id="bondKpis"></div>
+        <section class="card" style="margin-bottom:16px;">
+          <div class="card-title">Rate-Shock Matrix Across Durations</div>
+          <div class="table-scroll"><table id="bondTbl"></table></div>
+        </section>
+      </div>
+    </div>
+    
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
+    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+  </div>
+</footer>
+<script>
+
+    const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    function updateDiv() {
+      const amt = Math.max(100, Number(dvAmt.value) || 10000);
+      const trY = Number(trY_el.value) / 100, trG = Number(trG_el.value) / 100, cut = Number(trCut.value) / 100;
+      const grY = Number(grY_el.value) / 100, grG = Number(grG_el.value) / 100;
+      const drip = dripOn.checked;
+      vCut.textContent = Math.round(cut * 100) + '%';
+
+      const rows = [];
+      let shTrap = 1, shGrow = 1, cumTrap = 0, cumGrow = 0;
+      for (let y = 1; y <= 20; y++) {
+        const cutMult = y >= 6 ? (1 - cut) : 1;
+        const trapDivPerSh = amt * trY * Math.pow(1 + trG, y - 1) * cutMult;
+        const growDivPerSh = amt * grY * Math.pow(1 + grG, y - 1);
+        const trapInc = trapDivPerSh * shTrap;
+        const growInc = growDivPerSh * shGrow;
+        cumTrap += trapInc; cumGrow += growInc;
+        if (drip) {
+          shTrap += trapInc / amt; // trap price flat/distressed proxy
+          shGrow += growInc / (amt * Math.pow(1 + grG * 0.65, y - 1));
+        }
+        rows.push({ y, trapInc, growInc, trapYoc: trapInc / amt * 100, growYoc: growInc / amt * 100, cumTrap, cumGrow });
+      }
+      const r20 = rows[19];
+      const cross = rows.find(r => r.growInc > r.trapInc);
+      divKpis.innerHTML = `
+        <div class="kpi"><div class="k-lbl">Yr 20 Trap Income</div><div class="k-val cr">${fmt(r20.trapInc)}</div><div class="k-sub">YoC: ${r20.trapYoc.toFixed(1)}%</div></div>
+        <div class="kpi"><div class="k-lbl">Yr 20 Grower Income</div><div class="k-val em">${fmt(r20.growInc)}</div><div class="k-sub">YoC: ${r20.growYoc.toFixed(1)}%</div></div>
+        <div class="kpi"><div class="k-lbl">Crossover Year</div><div class="k-val am">${cross ? 'Year ' + cross.y : 'After Yr 20'}</div><div class="k-sub">Grower passes Trap</div></div>
+        <div class="kpi"><div class="k-lbl">20-Yr Cumulative Cash</div><div class="k-val sk">${fmt(r20.cumGrow)}</div><div class="k-sub">vs Trap: ${fmt(r20.cumTrap)}</div></div>
+      `;
+
+      const maxY = Math.max(...rows.map(r => Math.max(r.trapInc, r.growInc)), 100) * 1.1;
+      const pl = 60, pr = 18, pt = 18, pb = 30, W = 720, H = 260, pw = W-pl-pr, ph = H-pt-pb;
+      const x = y => pl + ((y-1) / 19) * pw;
+      const yp = v => pt + ph - (v / maxY) * ph;
+      let s = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = maxY / 4 * i, y = yp(val);
+        s += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#1E293B"/>`;
+        s += `<text x="${pl-7}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#94A3B8" font-family="SF Mono,Menlo,monospace">$${Math.round(val)}</text>`;
+      }
+      [1,5,10,15,20].forEach(yr => s += `<text x="${x(yr)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#94A3B8">Yr ${yr}</text>`);
+      s += `<polyline points="${rows.map(r => x(r.y).toFixed(1)+','+yp(r.trapInc).toFixed(1)).join(' ')}" fill="none" stroke="#EF4444" stroke-width="2.6"/>`;
+      s += `<polyline points="${rows.map(r => x(r.y).toFixed(1)+','+yp(r.growInc).toFixed(1)).join(' ')}" fill="none" stroke="#10B981" stroke-width="3"/>`;
+      divSvg.innerHTML = s;
+
+      divTbl.innerHTML = '<thead><tr><th>Year</th><th class="num">Trap Income</th><th class="num">Trap YoC</th><th class="num">Grower Income</th><th class="num">Grower YoC</th></tr></thead><tbody>' +
+        [1,5,6,10,15,20].map(y => {
+          const r = rows[y-1];
+          return `<tr><td><strong>Yr ${y}</strong></td><td class="num neg">${fmt(r.trapInc)}</td><td class="num">${r.trapYoc.toFixed(1)}%</td><td class="num pos">${fmt(r.growInc)}</td><td class="num pos">${r.growYoc.toFixed(1)}%</td></tr>`;
+        }).join('') + '</tbody>';
+    }
+
+    function updateBond() {
+      const val = Math.max(100, Number(bVal.value) || 10000);
+      const ytm = Number(bYtm.value) / 100;
+      const dur = Number(bDur.value);
+      const conv = Number(bConv.value);
+      const shockBps = Number(bShock.value);
+      const dy = shockBps / 10000;
+      vDur.textContent = dur.toFixed(1) + ' yrs';
+      vConv.textContent = conv;
+      vShock.textContent = (shockBps >= 0 ? '+' : '') + shockBps + ' bps';
+
+      const linPct = -dur * dy;
+      const convAdj = 0.5 * conv * dy * dy;
+      const totPct = linPct + convAdj;
+      const newVal = val * (1 + totPct);
+      const newYtm = Math.max(0, ytm + dy);
+
+      bondKpis.innerHTML = `
+        <div class="kpi"><div class="k-lbl">Modeled Price Change</div><div class="k-val ${totPct>=0?'em':'cr'}">${totPct>=0?'+':''}${(totPct*100).toFixed(2)}%</div><div class="k-sub">Convexity cushion: +${(convAdj*100).toFixed(2)}%</div></div>
+        <div class="kpi"><div class="k-lbl">Shocked Market Value</div><div class="k-val ${newVal>=val?'em':'cr'}">${fmt(newVal)}</div><div class="k-sub">Δ Dollar: ${newVal>=val?'+':''}${fmt(newVal-val)}</div></div>
+        <div class="kpi"><div class="k-lbl">New Yield to Maturity</div><div class="k-val sk">${(newYtm*100).toFixed(2)}%</div><div class="k-sub">From ${(ytm*100).toFixed(2)}%</div></div>
+        <div class="kpi"><div class="k-lbl">Yrs of Coupon to Offset</div><div class="k-val am">${totPct<0 && ytm>0 ? (Math.abs(totPct)/ytm).toFixed(1)+' yrs' : '0 yrs'}</div><div class="k-sub">Break-even intuition</div></div>
+      `;
+
+      const shocks = [-0.02, -0.01, -0.005, 0.005, 0.01, 0.02, 0.03];
+      const presets = [['T-Bill / Short (2y)', 2, 6], ['Intermediate (5y)', 5, 30], ['10-Yr Treasury (8.5y)', 8.5, 85], ['Long 25Y Bond (17y)', 17, 340], ['Your Duration ('+dur.toFixed(1)+'y)', dur, conv]];
+      bondTbl.innerHTML = '<thead><tr><th>Bond Profile</th>' + shocks.map(s => `<th class="num">${s>0?'+':''}${(s*100).toFixed(1)}%</th>`).join('') + '</tr></thead><tbody>' +
+        presets.map(([n, d, c]) => `<tr><td><strong>${n}</strong></td>` + shocks.map(s => {
+          const p = (-d*s + 0.5*c*s*s) * 100;
+          return `<td class="num ${p>=0?'pos':'neg'}">${p>=0?'+':''}${p.toFixed(1)}%</td>`;
+        }).join('') + '</tr>').join('') + '</tbody>';
+    }
+
+    const trY_el = document.getElementById('trY'), trG_el = document.getElementById('trG');
+    const grY_el = document.getElementById('grY'), grG_el = document.getElementById('grG');
+    const dvAmt = document.getElementById('dvAmt'), trCut = document.getElementById('trCut'), dripOn = document.getElementById('dripOn');
+    const vCut = document.getElementById('vCut'), divKpis = document.getElementById('divKpis'), divSvg = document.getElementById('divSvg'), divTbl = document.getElementById('divTbl');
+    const bVal = document.getElementById('bVal'), bYtm = document.getElementById('bYtm'), bDur = document.getElementById('bDur'), bConv = document.getElementById('bConv'), bShock = document.getElementById('bShock');
+    const vDur = document.getElementById('vDur'), vConv = document.getElementById('vConv'), vShock = document.getElementById('vShock'), bondKpis = document.getElementById('bondKpis'), bondTbl = document.getElementById('bondTbl');
+
+    document.getElementById('tabDiv').addEventListener('click', () => {
+      tabDiv.classList.add('active'); tabBond.classList.remove('active'); panelDiv.style.display='grid'; panelBond.style.display='none';
+    });
+    document.getElementById('tabBond').addEventListener('click', () => {
+      tabBond.classList.add('active'); tabDiv.classList.remove('active'); panelBond.style.display='grid'; panelDiv.style.display='none';
+    });
+    [dvAmt, trY_el, trG_el, trCut, grY_el, grG_el, dripOn].forEach(el => el.addEventListener('input', updateDiv));
+    [bVal, bYtm, bDur, bConv, bShock].forEach(el => el.addEventListener('input', updateBond));
+    updateDiv(); updateBond();
+    
+</script>
+</body>
+</html>

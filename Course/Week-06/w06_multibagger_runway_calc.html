@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W06 — Multi-Bagger Runway Calculator | Your AI Investor</title>
+<style>
+:root {
+  --bg: #0B1220;
+  --surface: #131C2E;
+  --surface-2: #18233A;
+  --border: #23324D;
+  --border-hi: #334A70;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245,158,11,0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239,68,68,0.14);
+  --sky: #38BDF8;
+  --ivory: #F8FAFC;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --radius: 12px;
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
+    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+a { color: #6EE7B7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.topbar {
+  background: rgba(11,18,32,0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+.topbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
+.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
+.nav-btn.primary:hover { background: #34D399; }
+.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+  flex: 1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
+h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 960px) {
+  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .k-val.em { color: var(--emerald); }
+.kpi .k-val.am { color: var(--amber); }
+.kpi .k-val.cr { color: #F87171; }
+.kpi .k-val.sk { color: var(--sky); }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--emerald); }
+.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
+.btn.em:hover { background: #34D399; }
+.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
+.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+.btn.sm { padding: 4px 9px; font-size: 11.5px; }
+.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 8px 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-hi);
+  background: rgba(11,18,32,0.5);
+}
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(35,50,77,0.65);
+  vertical-align: top;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+.pos { color: #34D399; font-weight: 700; }
+.warn { color: #FBBF24; font-weight: 700; }
+.neg { color: #F87171; font-weight: 700; }
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-top: 8px;
+}
+.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
+.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
+.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
+.chart-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11,18,32,0.85);
+  padding: 14px 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.footer-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media print {
+  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
+  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
+</svg><span>YOUR AI INVESTOR</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">Course Hub</a>
+      <a class="nav-btn" href="../Week-05/w05_buffett_moat_grader.html">← W05</a>
+      <a class="nav-btn" href="../Week-07/w07_reverse_dcf_calculator.html">W07 →</a>
+      <a class="nav-btn warn" href="W06_MultiBagger_DNA_Checklist.pdf" target="_blank">PDF Sheet</a>
+      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Act II • Business Analysis</span> <span class="pill pill-sl mono">W06/W12</span></div>
+      <h1>Multi-Bagger Runway Calculator</h1>
+      <p class="subtitle">Decompose 5- and 10-year returns into the 3 compounding engines — Revenue, Margin, and Exit Multiple — plus Share Count dilution or buybacks.</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+    </div>
+  </section>
+  
+    <div class="grid-sidebar">
+      <section class="card">
+        <div class="card-title">3-Engine + Dilution Model</div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+          <button type="button" class="btn sm active preset" data-m="snowball">Snowball Compounder</button>
+          <button type="button" class="btn sm preset" data-m="firework">Hype Firework Trap</button>
+        </div>
+        <div class="field"><label>Starting Annual Revenue ($M)</label><input type="number" id="mbRev" value="500" min="1"></div>
+        <div class="field"><label>Revenue Growth CAGR (%) <span class="val" id="vGr">14%</span></label><input type="range" id="mbGr" min="-5" max="40" step="0.5" value="14"></div>
+        <div class="field"><label>Starting FCF Margin (%) <span class="val" id="vM0">10%</span></label><input type="range" id="mbM0" min="1" max="50" step="0.5" value="10"></div>
+        <div class="field"><label>Exit FCF Margin (%) <span class="val" id="vM1">16%</span></label><input type="range" id="mbM1" min="1" max="50" step="0.5" value="16"></div>
+        <div class="field"><label>Annual Share Count Δ (%) <span class="val" id="vSh">-1.0%</span></label><input type="range" id="mbSh" min="-5" max="10" step="0.25" value="-1"></div>
+        <div class="field"><label>Starting EV/FCF Multiple <span class="val" id="vX0">22×</span></label><input type="range" id="mbX0" min="5" max="100" step="1" value="22"></div>
+        <div class="field"><label>Exit EV/FCF Multiple <span class="val" id="vX1">20×</span></label><input type="range" id="mbX1" min="5" max="60" step="1" value="20"></div>
+        <div class="field"><label>Horizon (Years) <span class="val" id="vH">10 yrs</span></label><input type="range" id="mbH" min="3" max="15" step="1" value="10"></div>
+        <p class="note">Negative Share Count Δ = net buybacks (boosts per-share return). Positive Δ = SBC / equity dilution (shrinks your slice).</p>
+      </section>
+
+      <div>
+        <div class="kpi-grid" id="kpis"></div>
+        <section class="card" style="margin-bottom:16px;">
+          <div class="card-title">Return Engine Attribution (Multiplicative Factor Breakdown)</div>
+          <div class="chart-wrap"><svg id="engSvg" viewBox="0 0 700 225"></svg></div>
+        </section>
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-title">5-Year vs. 10-Year Projection</div>
+            <div id="projTbl"></div>
+          </section>
+          <section class="card">
+            <div class="card-title">Snowball vs. Fireworks Verdict</div>
+            <div id="mbVerdict"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
+    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+  </div>
+</footer>
+<script>
+
+    function calcAt(yrs) {
+      const r0 = Math.max(1, Number(document.getElementById('mbRev').value) || 1);
+      const gr = Number(document.getElementById('mbGr').value) / 100;
+      const m0 = Number(document.getElementById('mbM0').value) / 100;
+      const m1Full = Number(document.getElementById('mbM1').value) / 100;
+      const hFull = Number(document.getElementById('mbH').value);
+      const m1 = m0 + (m1Full - m0) * Math.min(1, yrs / hFull);
+      const sh = Number(document.getElementById('mbSh').value) / 100;
+      const x0 = Number(document.getElementById('mbX0').value);
+      const x1Full = Number(document.getElementById('mbX1').value);
+      const x1 = x0 * Math.pow(x1Full / x0, Math.min(1, yrs / hFull));
+
+      const revMult = Math.pow(1 + gr, yrs);
+      const mMult = m1 / m0;
+      const xMult = x1 / x0;
+      const shFactor = 1 / Math.pow(1 + sh, yrs);
+      const totalMult = revMult * mMult * xMult * shFactor;
+      const cagr = (Math.pow(totalMult, 1 / yrs) - 1) * 100;
+      const endRev = r0 * revMult;
+      const endFcf = endRev * m1;
+      const startEv = r0 * m0 * x0;
+      const endEv = endFcf * x1;
+      return { revMult, mMult, xMult, shFactor, totalMult, cagr, endRev, endFcf, startEv, endEv };
+    }
+
+    function update() {
+      const gr = Number(document.getElementById('mbGr').value);
+      const m0 = Number(document.getElementById('mbM0').value);
+      const m1 = Number(document.getElementById('mbM1').value);
+      const sh = Number(document.getElementById('mbSh').value);
+      const x0 = Number(document.getElementById('mbX0').value);
+      const x1 = Number(document.getElementById('mbX1').value);
+      const h = Number(document.getElementById('mbH').value);
+
+      document.getElementById('vGr').textContent = gr.toFixed(1) + '%';
+      document.getElementById('vM0').textContent = m0.toFixed(1) + '%';
+      document.getElementById('vM1').textContent = m1.toFixed(1) + '%';
+      document.getElementById('vSh').textContent = (sh>0?'+':'') + sh.toFixed(2) + '%';
+      document.getElementById('vX0').textContent = x0 + '×';
+      document.getElementById('vX1').textContent = x1 + '×';
+      document.getElementById('vH').textContent = h + ' yrs';
+
+      const cur = calcAt(h);
+      const r5 = calcAt(5);
+      const r10 = calcAt(10);
+
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="k-lbl">${h}-Yr Per-Share Mult</div><div class="k-val ${cur.totalMult>=3?'em':cur.totalMult>=1.5?'am':'cr'}">${cur.totalMult.toFixed(2)}×</div><div class="k-sub">$10k → $${Math.round(10000*cur.totalMult).toLocaleString()}</div></div>
+        <div class="kpi"><div class="k-lbl">Implied Annual CAGR</div><div class="k-val ${cur.cagr>=12?'em':cur.cagr>=6?'am':'cr'}">${cur.cagr.toFixed(1)}%</div><div class="k-sub">Per-share return</div></div>
+        <div class="kpi"><div class="k-lbl">End Revenue</div><div class="k-val sk">$${(cur.endRev>=1000?(cur.endRev/1000).toFixed(2)+'B':cur.endRev.toFixed(0)+'M')}</div><div class="k-sub">FCF: $${cur.endFcf.toFixed(0)}M</div></div>
+        <div class="kpi"><div class="k-lbl">Share Dilution Drag</div><div class="k-val ${cur.shFactor>=1?'em':'cr'}">${cur.shFactor.toFixed(2)}×</div><div class="k-sub">${sh<=0?'Net Buybacks':'Dilution Headwind'}</div></div>
+      `;
+
+      // Contribution chart (log-scaled percentage contributions to total CAGR)
+      const contrib = [
+        ['Revenue Growth', Math.log(cur.revMult) / h * 100, '#10B981'],
+        ['Margin Shift', Math.log(cur.mMult) / h * 100, '#F59E0B'],
+        ['Multiple Change', Math.log(cur.xMult) / h * 100, cur.xMult>=1?'#38BDF8':'#EF4444'],
+        ['Share Count Δ', Math.log(cur.shFactor) / h * 100, cur.shFactor>=1?'#34D399':'#EF4444'],
+      ];
+      const maxAbs = Math.max(...contrib.map(c => Math.abs(c[1])), 8);
+      const midX = 350, maxW = 240;
+      document.getElementById('engSvg').innerHTML = `<line x1="${midX}" y1="18" x2="${midX}" y2="205" stroke="#475569" stroke-width="1.5"/>` +
+        contrib.map(([lbl, v, col], i) => {
+          const y = 32 + i * 44;
+          const bw = Math.abs(v) / maxAbs * maxW;
+          const bx = v >= 0 ? midX : midX - bw;
+          return `<text x="16" y="${y+18}" font-size="12" font-weight="700" fill="#E2E8F0">${lbl}</text>
+            <rect x="${bx.toFixed(1)}" y="${y}" width="${Math.max(2, bw).toFixed(1)}" height="24" rx="4" fill="${col}"/>
+            <text x="${(v>=0?bx+bw+8:bx-8).toFixed(1)}" y="${y+17}" text-anchor="${v>=0?'start':'end'}" font-size="11.5" font-weight="700" fill="#F8FAFC" font-family="SF Mono,Menlo,monospace">${v>=0?'+':''}${v.toFixed(1)} pp/yr</text>`;
+        }).join('') + `<text x="${midX}" y="218" text-anchor="middle" font-size="10.5" fill="#94A3B8">Annualized Log-Return Contribution (pp/yr) — Sums to continuous CAGR</text>`;
+
+      document.getElementById('projTbl').innerHTML = `<table><thead><tr><th>Horizon</th><th class="num">Rev Mult</th><th class="num">Total Mult</th><th class="num">CAGR</th></tr></thead><tbody>
+        <tr><td>5 Years</td><td class="num">${r5.revMult.toFixed(2)}×</td><td class="num ${r5.totalMult>=1.8?'pos':'warn'}">${r5.totalMult.toFixed(2)}×</td><td class="num">${r5.cagr.toFixed(1)}%</td></tr>
+        <tr><td>10 Years</td><td class="num">${r10.revMult.toFixed(2)}×</td><td class="num ${r10.totalMult>=3?'pos':'warn'}">${r10.totalMult.toFixed(2)}×</td><td class="num">${r10.cagr.toFixed(1)}%</td></tr>
+        <tr><td><strong>Selected (${h}y)</strong></td><td class="num">${cur.revMult.toFixed(2)}×</td><td class="num pos"><strong>${cur.totalMult.toFixed(2)}×</strong></td><td class="num"><strong>${cur.cagr.toFixed(1)}%</strong></td></tr>
+      </tbody></table>`;
+
+      const relyMult = cur.xMult > 1.3;
+      const badSbc = sh >= 3;
+      const alertCls = badSbc || x0 >= 50 ? 'cr' : cur.cagr >= 14 && !relyMult ? 'em' : 'am';
+      const msg = badSbc
+        ? `<strong>Fireworks Warning:</strong> +${sh.toFixed(1)}%/yr share dilution quietly destroys ${(1-cur.shFactor)*100 > 0 ? ((1-cur.shFactor)*100).toFixed(0)+'%' : 'huge chunks'} of per-share wealth over ${h} yrs.`
+        : x0 >= 50
+        ? `<strong>Multiple Compression Risk:</strong> Starting at ${x0}× EV/FCF leaves zero margin for error — notice how much drag occurs if exit multiple normalizes to ${x1}×.`
+        : cur.cagr >= 14 && !relyMult
+        ? `<strong>Snowball Profile:</strong> Driven cleanly by real revenue &amp; margin engines — works even without multiple expansion!`
+        : `<strong>Moderate Compounder:</strong> Compare ${cur.cagr.toFixed(1)}% projected CAGR against a low-cost 8–10% index fund before taking single-stock risk.`;
+      document.getElementById('mbVerdict').innerHTML = `<div class="alert ${alertCls}" style="margin-top:0;">${msg}</div>`;
+    }
+
+    document.querySelectorAll('.preset').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (btn.dataset.m === 'snowball') {
+        mbGr.value=14; mbM0.value=10; mbM1.value=16; mbSh.value=-1; mbX0.value=22; mbX1.value=20; mbH.value=10;
+      } else {
+        mbGr.value=20; mbM0.value=8; mbM1.value=12; mbSh.value=4; mbX0.value=80; mbX1.value=22; mbH.value=10;
+      }
+      update();
+    }));
+    ['mbRev','mbGr','mbM0','mbM1','mbSh','mbX0','mbX1','mbH'].forEach(id => document.getElementById(id).addEventListener('input', update));
+    update();
+    
+</script>
+</body>
+</html>

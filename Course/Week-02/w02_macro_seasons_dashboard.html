@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W02 — Four Economic Seasons Dashboard | Your AI Investor</title>
+<style>
+:root {
+  --bg: #0B1220;
+  --surface: #131C2E;
+  --surface-2: #18233A;
+  --border: #23324D;
+  --border-hi: #334A70;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245,158,11,0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239,68,68,0.14);
+  --sky: #38BDF8;
+  --ivory: #F8FAFC;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --radius: 12px;
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
+    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+a { color: #6EE7B7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.topbar {
+  background: rgba(11,18,32,0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+.topbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
+.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
+.nav-btn.primary:hover { background: #34D399; }
+.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+  flex: 1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
+h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 960px) {
+  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .k-val.em { color: var(--emerald); }
+.kpi .k-val.am { color: var(--amber); }
+.kpi .k-val.cr { color: #F87171; }
+.kpi .k-val.sk { color: var(--sky); }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--emerald); }
+.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
+.btn.em:hover { background: #34D399; }
+.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
+.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+.btn.sm { padding: 4px 9px; font-size: 11.5px; }
+.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 8px 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-hi);
+  background: rgba(11,18,32,0.5);
+}
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(35,50,77,0.65);
+  vertical-align: top;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+.pos { color: #34D399; font-weight: 700; }
+.warn { color: #FBBF24; font-weight: 700; }
+.neg { color: #F87171; font-weight: 700; }
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-top: 8px;
+}
+.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
+.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
+.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
+.chart-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11,18,32,0.85);
+  padding: 14px 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.footer-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media print {
+  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
+  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
+</svg><span>YOUR AI INVESTOR</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">Course Hub</a>
+      <a class="nav-btn" href="../Week-01/w01_wealth_inflation_simulator.html">← W01</a>
+      <a class="nav-btn" href="../Week-03/w03_portfolio_mix_sandbox.html">W03 →</a>
+      <a class="nav-btn warn" href="W02_Four_Economic_Seasons_Matrix.pdf" target="_blank">PDF Sheet</a>
+      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Act I • Foundations</span> <span class="pill pill-sl mono">W02/W12</span></div>
+      <h1>Four Economic Seasons Dashboard</h1>
+      <p class="subtitle">Classify today's macro weather across Growth, Inflation, Rates, and Credit Spreads to see which assets historically thrive or struggle.</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+    </div>
+  </section>
+  
+    <div class="grid-sidebar">
+      <section class="card">
+        <div class="card-title">4 Live Macro Indicator Quiz</div>
+        <div class="field">
+          <label>1. Real Growth / ISM PMI Trend</label>
+          <select id="qGrowth">
+            <option value="up">Accelerating (PMI &gt; 52, rising GDP / orders)</option>
+            <option value="flat">Mixed / Softening (PMI 49–51)</option>
+            <option value="down">Contracting (PMI &lt; 48, falling orders)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>2. Core Inflation (CPI / PCE Trend)</label>
+          <select id="qInf">
+            <option value="down">Cooling / Disinflation (&lt; 2.8% or falling)</option>
+            <option value="flat">Sticky / Range-bound (2.8%–3.5%)</option>
+            <option value="up">Rising / Re-accelerating (&gt; 3.5% &amp; climbing)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>3. Rate / Liquidity Cycle &amp; Yield Curve</label>
+          <select id="qRates">
+            <option value="ease">Easing / Cutting Rates • Positive Curve</option>
+            <option value="pause">Neutral / On Hold • Flat Curve</option>
+            <option value="tight">Hiking / QT • Inverted Curve (&lt;0%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>4. High-Yield Credit Spreads &amp; Labor</label>
+          <select id="qCredit">
+            <option value="calm">Tight (&lt;3.5%) • Low/Stable Unemployment</option>
+            <option value="caution">Widening (3.5–5.5%) • Jobless Claims Drifting Up</option>
+            <option value="stress">Stressed (&gt;5.5%) • Rising Layoffs</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn em" id="saveSnap">Save Quarterly Snapshot</button>
+          <button type="button" class="btn cr" id="clearSnaps">Clear Log</button>
+        </div>
+        <p class="note">Check free primary sources quarterly: <strong>FRED</strong> (T10Y2Y, BAMLH0A0HYM2), <strong>ISM</strong> Manufacturing PMI, and <strong>BLS</strong> CPI.</p>
+      </section>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;" id="seasonCard"></div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <section class="card">
+            <div class="card-title">Economic Seasons Quadrant</div>
+            <div class="chart-wrap"><svg id="quadSvg" viewBox="0 0 420 280"></svg></div>
+          </section>
+          <section class="card">
+            <div class="card-title">Historical Asset Tendencies</div>
+            <div id="assetTable"></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-title">Saved Macro Weather Log (localStorage)</div>
+          <div class="table-scroll"><table id="snapTbl"></table></div>
+        </section>
+      </div>
+    </div>
+    
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
+    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+  </div>
+</footer>
+<script>
+
+    const SEASONS = {
+      goldilocks: {
+        name: 'SPRING • GOLDILOCKS', badge: 'pill-em', color: '#10B981',
+        summary: 'Growth accelerating while inflation cools. Sweet spot for productive businesses and valuation multiples.',
+        harbor: 'Harbor Coffee thrives: steady bean costs + rising foot traffic + affordable expansion financing.',
+        risk: 'Complacency & over-leverage into speculative bubbles.',
+        assets: [['Broad Equities / Growth', 'Tailwind', 'pos'], ['Corp IG Bonds', 'Supportive', 'pos'], ['REITs', 'Moderate +', 'pos'], ['Gold', 'Neutral', 'warn'], ['Cash / T-Bills', 'Lagging', 'neg']],
+      },
+      reflation: {
+        name: 'SUMMER • REFLATION / BOOM', badge: 'pill-am', color: '#F59E0B',
+        summary: 'Strong growth pulls prices higher. Central banks turn hawkish to prevent overheating.',
+        harbor: 'Sales boom, but wages & green-bean input costs squeeze margins unless Harbor raises cup prices.',
+        risk: 'Overpaying for long-duration unprofitable hype stocks or long-maturity bonds.',
+        assets: [['Commodities / Energy', 'Strong Tailwind', 'pos'], ['Value / Cyclicals', 'Tailwind', 'pos'], ['TIPS / Short Bills', 'Supportive', 'pos'], ['Long Nominal Bonds', 'Headwind', 'neg'], ['Unprofitable Growth', 'Rate Risk', 'neg']],
+      },
+      stagflation: {
+        name: 'AUTUMN • STAGFLATION', badge: 'pill-cr', color: '#EF4444',
+        summary: 'Stalling growth collides with sticky or rising inflation — hardest regime for traditional 60/40.',
+        harbor: 'Customers cut lattes while rent & beans climb. Pricing-power moats & zero excess debt separate survivors.',
+        risk: 'Long bonds AND stocks both dropping simultaneously (like 1970s / parts of 2022).',
+        assets: [['Gold / Real Assets', 'Tailwind', 'pos'], ['Short T-Bills / Cash', 'Preserves', 'pos'], ['Energy / Staples', 'Resilient', 'warn'], ['Long Nominal Bonds', 'Severe Drag', 'neg'], ['Low-Margin Retail', 'Squeezed', 'neg']],
+      },
+      deflation: {
+        name: 'WINTER • DEFLATION / SLOWDOWN', badge: 'pill-sl', color: '#38BDF8',
+        summary: 'Growth contracts & inflation cools. Central banks cut rates and add liquidity to arrest downturn.',
+        harbor: 'Expansion slows; Harbor protects cash runway and uses strong balance sheet to acquire prime sites cheaper.',
+        risk: 'High-yield credit defaults and panic-selling quality stocks near peak fear.',
+        assets: [['Long Gov. Treasuries', 'Strong Tailwind', 'pos'], ['Cash / T-Bills', 'Safe Haven', 'pos'], ['Gold', 'Supportive', 'pos'], ['High-Yield Bonds', 'Headwind', 'neg'], ['Leveraged Cyclicals', 'Severe Drag', 'neg']],
+      },
+    };
+    const KEY = 'yai_w02_macro_log';
+
+    function classify() {
+      const g = document.getElementById('qGrowth').value;
+      const i = document.getElementById('qInf').value;
+      const r = document.getElementById('qRates').value;
+      const c = document.getElementById('qCredit').value;
+      const gScore = (g==='up'?1:g==='down'?-1:0) + (c==='calm'?0.5:c==='stress'?-0.6:0);
+      const iScore = (i==='up'?1:i==='down'?-1:0) + (r==='tight'?0.4:r==='ease'?-0.3:0);
+      const season = gScore >= 0 ? (iScore <= 0 ? 'goldilocks' : 'reflation') : (iScore <= 0 ? 'deflation' : 'stagflation');
+      const stressCount = [g==='down', i==='up', r==='tight', c==='stress'].filter(Boolean).length;
+      const conf = Math.min(95, Math.round(52 + (Math.abs(gScore) + Math.abs(iScore)) * 18));
+      return { season, gScore, iScore, conf, stressCount, g, i, r, c };
+    }
+
+    function drawQuad(res) {
+      const svg = document.getElementById('quadSvg');
+      const active = res.season;
+      const boxes = [
+        { k:'goldilocks', x:16, y:16, w:190, h:116, title:'GOLDILOCKS', sub:'Growth ↑ | Inf ↓', col:'#10B981' },
+        { k:'reflation', x:214, y:16, w:190, h:116, title:'REFLATION', sub:'Growth ↑ | Inf ↑', col:'#F59E0B' },
+        { k:'deflation', x:16, y:140, w:190, h:116, title:'SLOWDOWN', sub:'Growth ↓ | Inf ↓', col:'#38BDF8' },
+        { k:'stagflation', x:214, y:140, w:190, h:116, title:'STAGFLATION', sub:'Growth ↓ | Inf ↑', col:'#EF4444' },
+      ];
+      let out = boxes.map(b => {
+        const on = b.k === active;
+        return `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="${b.col}" fill-opacity="${on ? 0.22 : 0.05}" stroke="${b.col}" stroke-width="${on ? 3 : 1}" stroke-opacity="${on ? 1 : 0.35}"/>
+          <text x="${b.x+b.w/2}" y="${b.y+54}" text-anchor="middle" font-size="13" font-weight="800" fill="${on ? '#F8FAFC' : '#94A3B8'}">${b.title}</text>
+          <text x="${b.x+b.w/2}" y="${b.y+72}" text-anchor="middle" font-size="11" fill="${on ? b.col : '#64748B'}">${b.sub}</text>
+          ${on ? `<text x="${b.x+b.w/2}" y="${b.y+96}" text-anchor="middle" font-size="10" font-weight="800" fill="${b.col}">● ACTIVE REGIME</text>` : ''}`;
+      }).join('');
+      const px = 210 + Math.max(-1, Math.min(1, res.iScore/1.4)) * 110;
+      const py = 136 - Math.max(-1, Math.min(1, res.gScore/1.5)) * 70;
+      out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#F8FAFC" stroke="#0B1220" stroke-width="2.5"/>`;
+      out += `<text x="210" y="273" text-anchor="middle" font-size="10" fill="#94A3B8">← Disinflation     Inflation Trend     Accelerating →</text>`;
+      svg.innerHTML = out;
+    }
+
+    function renderLog() {
+      const log = JSON.parse(localStorage.getItem(KEY) || '[]');
+      const tbl = document.getElementById('snapTbl');
+      if (!log.length) { tbl.innerHTML = '<tr><td style="color:#94A3B8;">No snapshots saved yet. Save today\'s macro reading to track regime shifts over time.</td></tr>'; return; }
+      tbl.innerHTML = '<thead><tr><th>Date</th><th>Season</th><th>Confidence</th><th>Stress Flags</th></tr></thead><tbody>' +
+        log.slice().reverse().map(x => `<tr><td class="mono">${x.date}</td><td><strong>${x.name}</strong></td><td class="num">${x.conf}%</td><td class="num">${x.stress}/4</td></tr>`).join('') + '</tbody>';
+    }
+
+    function update() {
+      const res = classify();
+      const s = SEASONS[res.season];
+      document.getElementById('seasonCard').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div><span class="pill ${s.badge}">Classified Regime</span><h2 style="font-size:22px;font-weight:850;color:#F8FAFC;margin-top:6px;">${s.name}</h2></div>
+          <div style="text-align:right;"><div style="font-size:11px;color:#94A3B8;text-transform:uppercase;">Signal Alignment</div><div class="mono" style="font-size:22px;font-weight:850;color:${s.color};">${res.conf}%</div></div>
+        </div>
+        <p style="margin-top:8px;color:#E2E8F0;">${s.summary}</p>
+        <div class="grid-2" style="margin-top:10px;gap:10px;">
+          <div class="alert em" style="margin-top:0;"><strong>Harbor Coffee Check:</strong> ${s.harbor}</div>
+          <div class="alert ${res.stressCount>=2?'cr':'am'}" style="margin-top:0;"><strong>Primary Risk (${res.stressCount}/4 Stress):</strong> ${s.risk}</div>
+        </div>
+      `;
+      document.getElementById('assetTable').innerHTML = '<table><thead><tr><th>Asset Class</th><th>Historical Role</th></tr></thead><tbody>' +
+        s.assets.map(([a,r,c]) => `<tr><td>${a}</td><td class="${c}">${r}</td></tr>`).join('') + '</tbody></table><p class="note">Reminder: Regimes inform diversification — never go 100% cash trying to time exact turning points.</p>';
+      drawQuad(res);
+    }
+
+    ['qGrowth','qInf','qRates','qCredit'].forEach(id => document.getElementById(id).addEventListener('change', update));
+    document.getElementById('saveSnap').addEventListener('click', () => {
+      const res = classify();
+      const log = JSON.parse(localStorage.getItem(KEY) || '[]');
+      log.push({ date: new Date().toISOString().slice(0,10), name: SEASONS[res.season].name, conf: res.conf, stress: res.stressCount });
+      localStorage.setItem(KEY, JSON.stringify(log.slice(-20)));
+      renderLog();
+    });
+    document.getElementById('clearSnaps').addEventListener('click', () => { localStorage.removeItem(KEY); renderLog(); });
+    update(); renderLog();
+    
+</script>
+</body>
+</html>

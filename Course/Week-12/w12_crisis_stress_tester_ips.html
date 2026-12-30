@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W12 — 4-Crisis Stress-Tester & Personal IPS Builder | Your AI Investor</title>
+<style>
+:root {
+  --bg: #0B1220;
+  --surface: #131C2E;
+  --surface-2: #18233A;
+  --border: #23324D;
+  --border-hi: #334A70;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16,185,129,0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245,158,11,0.14);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239,68,68,0.14);
+  --sky: #38BDF8;
+  --ivory: #F8FAFC;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --radius: 12px;
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
+    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+a { color: #6EE7B7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.topbar {
+  background: rgba(11,18,32,0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+.topbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
+.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
+.nav-btn.primary:hover { background: #34D399; }
+.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+  flex: 1;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
+.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
+h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
+.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 960px) {
+  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .k-val.em { color: var(--emerald); }
+.kpi .k-val.am { color: var(--amber); }
+.kpi .k-val.cr { color: #F87171; }
+.kpi .k-val.sk { color: var(--sky); }
+.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { border-color: var(--emerald); }
+.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
+.btn.em:hover { background: #34D399; }
+.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
+.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+.btn.sm { padding: 4px 9px; font-size: 11.5px; }
+.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 8px 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-hi);
+  background: rgba(11,18,32,0.5);
+}
+td {
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(35,50,77,0.65);
+  vertical-align: top;
+}
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+.pos { color: #34D399; font-weight: 700; }
+.warn { color: #FBBF24; font-weight: 700; }
+.neg { color: #F87171; font-weight: 700; }
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  margin-top: 8px;
+}
+.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
+.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
+.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
+.chart-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.footer {
+  border-top: 1px solid var(--border);
+  background: rgba(11,18,32,0.85);
+  padding: 14px 20px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.footer-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media print {
+  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
+  body { background: #FFFFFF !important; color: #0F172A !important; }
+  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
+  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
+</svg><span>YOUR AI INVESTOR</span></a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="../index.html">Course Hub</a>
+      <a class="nav-btn" href="../Week-11/w11_fee_drag_rebalancer.html">← W11</a>
+      
+      <a class="nav-btn warn" href="W12_Personal_IPS_Investment_Memo.pdf" target="_blank">PDF Sheet</a>
+      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Act IV • Capstone System</span> <span class="pill pill-sl mono">W12/W12</span></div>
+      <h1>4-Crisis Stress-Tester & Personal IPS Builder</h1>
+      <p class="subtitle">Test your portfolio mix against 1970s Stagflation, 2000–02 Dot-Com, 2008 GFC, and 2022 Rate-Shock — then lock in your printable Personal IPS.</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+    </div>
+  </section>
+  
+    <section class="card" style="margin-bottom:18px;">
+      <div class="card-title"><span>1. Four-Crisis Historical Scenario Stress-Tester</span><span class="pill pill-am">Illustrative Approximation</span></div>
+      <div class="grid-sidebar" style="grid-template-columns:300px 1fr;">
+        <div>
+          <div class="field"><label>Portfolio Value ($)</label><input type="number" id="stVal" value="100000" step="5000"></div>
+          <div class="field"><label>Equities % <span class="val" id="sEqV">60%</span></label><input type="range" id="stEq" min="0" max="100" value="60"></div>
+          <div class="field"><label>Bonds % <span class="val" id="sBdV">25%</span></label><input type="range" id="stBd" min="0" max="100" value="25"></div>
+          <div class="field"><label>REITs % <span class="val" id="sReV">5%</span></label><input type="range" id="stRe" min="0" max="100" value="5"></div>
+          <div class="field"><label>Gold % <span class="val" id="sGdV">5%</span></label><input type="range" id="stGd" min="0" max="100" value="5"></div>
+          <div class="field"><label>Cash/T-Bills % <span class="val" id="sCaV">5%</span></label><input type="range" id="stCa" min="0" max="100" value="5"></div>
+          <p class="note" id="stSumNote">Normalized weights applied cleanly across all 4 crises.</p>
+        </div>
+        <div>
+          <div class="chart-wrap" style="margin-bottom:12px;"><svg id="stSvg" viewBox="0 0 680 210"></svg></div>
+          <div class="table-scroll"><table id="stTbl"></table></div>
+          <p class="note"><strong>Disclosure:</strong> Asset-level crisis drawdowns are simplified educational approximations of peak-to-trough regime shocks (1973–74 Stagflation, 2000–02 Dot-Com, 2008 GFC, 2022 Rate Shock). Not exact backtested index returns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>2. Interactive Personal Investment Policy Statement (IPS) Generator</span><span class="pill pill-em">Saved Locally</span></div>
+      <div class="grid-2">
+        <div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field"><label>Your Name</label><input type="text" id="ipsName" placeholder="Alex Morgan"></div>
+            <div class="field"><label>Primary Goal</label><input type="text" id="ipsGoal" value="Financial Independence"></div>
+            <div class="field"><label>Horizon / Target Year</label><input type="text" id="ipsHor" value="20 Years (2046)"></div>
+            <div class="field"><label>Monthly Auto-Invest ($)</label><input type="number" id="ipsMo" value="500" step="50"></div>
+            <div class="field"><label>Emergency Cash (Mo.)</label><input type="number" id="ipsEm" value="6" min="1"></div>
+            <div class="field"><label>Max Single-Stock %</label><input type="number" id="ipsCap" value="8" min="0" max="25"></div>
+            <div class="field"><label>Max Portfolio Fee ER %</label><input type="number" id="ipsFee" value="0.10" step="0.01"></div>
+            <div class="field"><label>Rebalance Band (±%)</label><input type="number" id="ipsBand" value="5" min="1" max="15"></div>
+          </div>
+          <div class="field"><label>My Anti-Panic Pledge (During a -30% Crash)</label><textarea id="ipsPledge">I will NOT sell my core index holdings. I will pause 72 hours, verify my emergency buffer, keep monthly auto-investing active, and rebalance only per my IPS bands.</textarea></div>
+          <div class="btn-row">
+            <button type="button" class="btn em" id="saveIps">Save IPS Locally</button>
+            <button type="button" class="btn am" onclick="window.print()">Print / Save IPS as PDF</button>
+            <button type="button" class="btn" id="expIpsMd">Download Markdown</button>
+          </div>
+        </div>
+        <div id="ipsPreview" style="background:#0B1220;border:2px solid #10B981;border-radius:10px;padding:16px 18px;"></div>
+      </div>
+    </section>
+    
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
+    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+  </div>
+</footer>
+<script>
+
+    const fmt = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+    const CRISES = [
+      { name:'1973–74 Stagflation', eq:-0.48, bd:-0.12, re:-0.40, gd:+0.65, ca:0.06, note:'Inflation shock crushed stocks; gold & T-Bills cushioned losses.' },
+      { name:'2000–02 Dot-Com Bust', eq:-0.49, bd:+0.22, re:+0.18, gd:+0.12, ca:0.08, note:'High-quality bonds & real assets rallied strongly during growth unwind.' },
+      { name:'2008 Global Fin. Crisis', eq:-0.57, bd:+0.05, re:-0.65, gd:+0.05, ca:0.02, note:'Cash & sovereign bonds kept investors from forced panic liquidation.' },
+      { name:'2022 Rate-Shock Year', eq:-0.25, bd:-0.17, re:-0.26, gd:-0.01, ca:0.02, note:'Long bonds fell alongside stocks; short T-Bills & cash shielded capital.' },
+    ];
+    const IPS_KEY = 'yai_w12_ips_v1';
+
+    function updateStress() {
+      const val = Math.max(100, Number(stVal.value) || 100000);
+      const raw = [stEq,stBd,stRe,stGd,stCa].map(el => Number(el.value));
+      [sEqV,sBdV,sReV,sGdV,sCaV].forEach((el,i) => el.textContent = raw[i] + '%');
+      const tot = raw.reduce((a,b) => a+b, 0) || 1;
+      const w = raw.map(v => v / tot);
+      stSumNote.textContent = tot === 100 ? 'Weights sum exactly to 100%.' : `Weights sum to ${tot}% (normalized to 100% for modeling).`;
+
+      const res = CRISES.map(c => {
+        const portDD = w[0]*c.eq + w[1]*c.bd + w[2]*c.re + w[3]*c.gd + w[4]*c.ca;
+        const eq100 = c.eq;
+        return { ...c, portDD, eq100, endVal: val * (1 + portDD), hitUsd: val * portDD };
+      });
+
+      const minD = Math.min(-0.65, ...res.map(r => r.portDD));
+      stSvg.innerHTML = res.map((r, i) => {
+        const y = 20 + i * 44;
+        const bwPort = Math.abs(r.portDD) / Math.abs(minD) * 320;
+        const bwEq = Math.abs(r.eq100) / Math.abs(minD) * 320;
+        const pos = r.portDD >= 0;
+        return `<text x="12" y="${y+13}" font-size="11.5" font-weight="700" fill="#E2E8F0">${r.name}</text>
+          <rect x="190" y="${y}" width="${Math.max(4, bwEq)}" height="10" rx="2" fill="#475569"/>
+          <text x="${196+bwEq}" y="${y+9}" font-size="9.5" fill="#94A3B8">100% Eq: ${(r.eq100*100).toFixed(0)}%</text>
+          <rect x="190" y="${y+13}" width="${Math.max(4, bwPort)}" height="13" rx="3" fill="${pos?'#10B981':r.portDD>-0.22?'#F59E0B':'#EF4444'}"/>
+          <text x="${196+bwPort}" y="${y+23}" font-size="10.5" font-weight="700" fill="#F8FAFC" font-family="SF Mono,Menlo,monospace">Your Mix: ${r.portDD>=0?'+':''}${(r.portDD*100).toFixed(1)}%</text>`;
+      }).join('');
+
+      stTbl.innerHTML = '<thead><tr><th>Historical Crisis</th><th class="num">Your Mix %</th><th class="num">Dollar Hit</th><th class="num">Ending Value</th><th>Lesson</th></tr></thead><tbody>' +
+        res.map(r => `<tr><td><strong>${r.name}</strong></td><td class="num ${r.portDD>=0?'pos':r.portDD>-0.22?'warn':'neg'}">${r.portDD>=0?'+':''}${(r.portDD*100).toFixed(1)}%</td><td class="num ${r.hitUsd>=0?'pos':'neg'}">${r.hitUsd>=0?'+':''}${fmt(r.hitUsd)}</td><td class="num">${fmt(r.endVal)}</td><td style="font-size:11.5px;color:#CBD5E1;">${r.note}</td></tr>`).join('') + '</tbody>';
+      updateIps();
+    }
+
+    function getIpsObj() {
+      return {
+        name: ipsName.value || '[Your Name]', goal: ipsGoal.value || '[Primary Goal]',
+        horizon: ipsHor.value || '[Horizon]', mo: Number(ipsMo.value) || 0,
+        em: Number(ipsEm.value) || 6, cap: Number(ipsCap.value) || 8,
+        fee: Number(ipsFee.value) || 0.1, band: Number(ipsBand.value) || 5,
+        pledge: ipsPledge.value || '',
+        mix: { eq: Number(stEq.value), bd: Number(stBd.value), re: Number(stRe.value), gd: Number(stGd.value), ca: Number(stCa.value) },
+        date: new Date().toISOString().slice(0,10),
+      };
+    }
+
+    function updateIps() {
+      const d = getIpsObj();
+      ipsPreview.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23324D;padding-bottom:8px;margin-bottom:10px;">
+          <div><div style="font-size:10px;color:#10B981;font-weight:800;letter-spacing:1px;">PERSONAL INVESTMENT POLICY STATEMENT</div><div style="font-size:17px;font-weight:850;color:#F8FAFC;">${d.name}</div></div>
+          <span class="mono" style="font-size:11px;color:#94A3B8;">${d.date}</span>
+        </div>
+        <p style="font-size:12.5px;color:#E2E8F0;margin-bottom:8px;"><strong>Mission:</strong> ${d.goal} • <strong>Horizon:</strong> ${d.horizon} • <strong>Auto-Invest:</strong> ${fmt(d.mo)}/mo</p>
+        <div style="background:#131C2E;border:1px solid #23324D;border-radius:7px;padding:8px 10px;font-size:12px;margin-bottom:8px;">
+          <strong style="color:#F59E0B;">Target Allocation:</strong> Equities <strong>${d.mix.eq}%</strong> • Bonds <strong>${d.mix.bd}%</strong> • REITs <strong>${d.mix.re}%</strong> • Gold <strong>${d.mix.gd}%</strong> • Cash <strong>${d.mix.ca}%</strong>
+        </div>
+        <p style="font-size:12px;color:#CBD5E1;margin-bottom:8px;"><strong>Hard Guardrails:</strong> ${d.em}-mo emergency floor | Max single stock <strong>${d.cap}%</strong> | Weighted fee ER ≤ <strong>${d.fee.toFixed(2)}%</strong> | Rebalance band <strong>±${d.band}%</strong> | Margin / leverage: <strong>0% BANNED</strong>.</p>
+        <div style="border-left:3px solid #EF4444;padding-left:10px;font-size:12px;color:#FEE2E2;margin-bottom:12px;"><strong>Crash Pledge:</strong> ${d.pledge}</div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;border-top:1px dashed #334155;padding-top:8px;">
+          <span>Signature: ______________________</span><span>Next Quarterly Review: +90 Days</span>
+        </div>
+      `;
+    }
+
+    const ids = ['stVal','stEq','stBd','stRe','stGd','stCa','sEqV','sBdV','sReV','sGdV','sCaV','stSumNote','stSvg','stTbl','ipsName','ipsGoal','ipsHor','ipsMo','ipsEm','ipsCap','ipsFee','ipsBand','ipsPledge','ipsPreview'];
+    const [stVal,stEq,stBd,stRe,stGd,stCa,sEqV,sBdV,sReV,sGdV,sCaV,stSumNote,stSvg,stTbl,ipsName,ipsGoal,ipsHor,ipsMo,ipsEm,ipsCap,ipsFee,ipsBand,ipsPledge,ipsPreview] = ids.map(id => document.getElementById(id));
+
+    const saved = JSON.parse(localStorage.getItem(IPS_KEY) || 'null');
+    if (saved) {
+      ipsName.value = saved.name === '[Your Name]' ? '' : saved.name;
+      ipsGoal.value = saved.goal; ipsHor.value = saved.horizon; ipsMo.value = saved.mo;
+      ipsEm.value = saved.em; ipsCap.value = saved.cap; ipsFee.value = saved.fee; ipsBand.value = saved.band;
+      ipsPledge.value = saved.pledge;
+      if (saved.mix) { stEq.value = saved.mix.eq; stBd.value = saved.mix.bd; stRe.value = saved.mix.re; stGd.value = saved.mix.gd; stCa.value = saved.mix.ca; }
+    }
+    [stVal,stEq,stBd,stRe,stGd,stCa].forEach(el => el.addEventListener('input', updateStress));
+    [ipsName,ipsGoal,ipsHor,ipsMo,ipsEm,ipsCap,ipsFee,ipsBand,ipsPledge].forEach(el => el.addEventListener('input', updateIps));
+    document.getElementById('saveIps').addEventListener('click', () => {
+      localStorage.setItem(IPS_KEY, JSON.stringify(getIpsObj()));
+      alert('Personal IPS saved locally in your browser!');
+    });
+    document.getElementById('expIpsMd').addEventListener('click', () => {
+      const d = getIpsObj();
+      const md = `# Personal Investment Policy Statement — ${d.name}\nDate: ${d.date}\n\n- **Goal:** ${d.goal}\n- **Horizon:** ${d.horizon}\n- **Monthly Auto-Invest:** ${fmt(d.mo)}\n- **Allocation:** Equities ${d.mix.eq}% | Bonds ${d.mix.bd}% | REITs ${d.mix.re}% | Gold ${d.mix.gd}% | Cash ${d.mix.ca}%\n- **Guardrails:** ${d.em}-mo cash floor | Single stock cap ${d.cap}% | Fee ER <= ${d.fee.toFixed(2)}% | Rebalance band +/-${d.band}% | Zero margin\n\n## Anti-Panic Crash Pledge\n${d.pledge}\n\n*Educational template — not financial advice.*\n`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type:'text/markdown' })); a.download = 'personal_ips.md'; a.click();
+    });
+    updateStress();
+    
+</script>
+</body>
+</html>

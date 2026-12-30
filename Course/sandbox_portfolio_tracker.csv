@@ -1,0 +1,14 @@
+Slot,Status,Ticker,Asset_Name,Asset_Class,Bucket,Conviction_Tier,Entry_Date,Shares,Avg_Cost_USD,Current_Price_USD,Market_Value_USD,Cost_Basis_USD,Gain_Loss_USD,Return_Pct,Target_Weight_Pct,Actual_Weight_Pct,Moat_Score_0_100,Fee_ER_Pct,Thesis_Summary,PreMortem_Kill_Switch
+1,EXAMPLE,VTI,Total US Market Index ETF,Equities,Core Fortress,Core ETF,2026-01-05,12.0000,250.00,250.00,3000.00,3000.00,0.00,0.00,30.0,30.0,N/A,0.03,Broad low-cost US market compounding core,Only rebalance if drifted > +/-5% from target
+2,EXAMPLE,VXUS,Total Intl Market Index ETF,Equities,Core Fortress,Core ETF,2026-01-05,25.0000,60.00,60.00,1500.00,1500.00,0.00,0.00,15.0,15.0,N/A,0.07,Global non-US equity diversification,Only rebalance if drifted > +/-5% from target
+3,EXAMPLE,SGOV,0-3 Month US Treasury ETF,Cash / T-Bills,Core Fortress,Core Bond,2026-01-05,15.0000,100.00,100.00,1500.00,1500.00,0.00,0.00,15.0,15.0,N/A,0.09,Dry powder and inflation-tracking safety floor,Deploy into equities only during pre-planned IPS dips
+4,EXAMPLE,BND,Total Investment Grade Bond ETF,Bonds,Core Fortress,Core Bond,2026-01-05,20.0000,75.00,75.00,1500.00,1500.00,0.00,0.00,15.0,15.0,N/A,0.03,Deflation stabilizer and steady coupon income,Monitor duration exposure vs horizon
+5,EXAMPLE,GLDM,Low-Cost Gold Bullion ETF,Gold,Core Fortress,Hedge,2026-01-05,20.0000,50.00,50.00,1000.00,1000.00,0.00,0.00,10.0,10.0,N/A,0.10,Stagflation and monetary tail-risk insurance,Rebalance back to 10% after major spikes
+6,EXAMPLE,VNQ,Broad US REIT Index ETF,REITs,Core Fortress,Real Asset,2026-01-05,5.5556,90.00,90.00,500.00,500.00,0.00,0.00,5.0,5.0,N/A,0.12,Diversified commercial real-estate rent stream,Audit debt leverage if rates rise sharply
+7,EXAMPLE,HCR-SIM,Harbor Coffee Roasters (Fictional Case),Equities,Scout Sleeve,Tier 2 Pick,2026-01-05,20.0000,50.00,50.00,1000.00,1000.00,0.00,0.00,10.0,10.0,76,0.00,Practice case: recurring bean subscription moat,Exit review if FCF conversion < 70% for 2 yrs or Net Debt/EBITDA > 3.0x
+8,BLANK,,,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,0.0,0.0,,,,
+9,BLANK,,,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,0.0,0.0,,,,
+10,BLANK,,,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,0.0,0.0,,,,
+11,BLANK,,,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,0.0,0.0,,,,
+12,BLANK,,,,,,,,0.00,0.00,0.00,0.00,0.00,0.00,0.0,0.0,,,,
+TOTAL,PORTFOLIO,,,All Classes,100% Target,,,,10000.00,10000.00,10000.00,10000.00,0.00,0.00,100.0,100.0,,0.05,Educational paper-trade template — NOT investment advice,Update quarterly during 2-hr W12 review
