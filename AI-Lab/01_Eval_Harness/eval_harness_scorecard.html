@@ -4,35 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5-Filing Zero-Trust LLM Eval Grader | AI Lab</title>
-<style>
-:root{--bg:#0B1220;--surface:#131C2E;--border:#23324D;--em:#10B981;--em-hi:#34D399;--am:#F59E0B;--cr:#EF4444;--ivory:#F8FAFC;--text:#E2E8F0;--muted:#94A3B8;--r:12px;--font:"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5}
-a{color:#6EE7B7;text-decoration:none}
-.topbar{background:rgba(11,18,32,.95);border-bottom:1px solid var(--border);position:sticky;top:0}
-.topbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer}
-.btn.em{background:var(--em);color:#052E16;border-color:var(--em);font-weight:700}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 44px}
-h1{font-size:26px;color:var(--ivory);margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:16px;max-width:780px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
-.kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
-.kl{font-size:10.5px;color:var(--muted);text-transform:uppercase}
-.kv{font-size:22px;font-weight:850;font-family:var(--mono);color:var(--ivory)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:10px;border-bottom:1px solid var(--border);text-align:center}
-th:first-child,td:first-child{text-align:left}
-input[type=checkbox]{width:18px;height:18px;accent-color:#10B981;cursor:pointer}
-input[type=text]{background:var(--bg);border:1px solid var(--border);color:var(--ivory);padding:7px 10px;border-radius:8px;width:260px}
-</style>
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<script>if(localStorage.getItem('yai_zen_mode_v1')==='on')document.documentElement.dataset.zen='on';</script>
+<link rel="stylesheet" href="../../assets/zen-course.css">
+<script src="../../assets/zen-course.js" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <a style="color:#F8FAFC;font-weight:800" href="../index.html">▲ AI LAB — EVAL HARNESS</a>
-  <div style="display:flex;gap:8px"><a class="btn" href="../index.html">← AI Lab Hub</a><a class="btn" href="README.md">Benchmark Cases</a></div>
-</div></header>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../index.html">
+      <img class="brand-logo" src="../../assets/logo.svg" alt="">
+      <span>Your AI Investor</span>
+    </a>
+    <nav class="primary-nav" aria-label="Course Sections">
+      <a href="../../index.html">Overview</a>
+      <a href="../../Course/index.html">Season 1</a>
+      <a href="../../Bridge/index.html">Bridge</a>
+      <a href="../index.html" class="is-active">AI Lab</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-btn hide-xs" href="../reader.html?doc=01_Eval_Harness/README.md">5 Cases</a>
+      <button class="nav-btn hide-xs" type="button" onclick="window.print()">Print</button>
+      <button class="zen-toggle" type="button" data-zen-toggle aria-pressed="false" title="Toggle Zen Focus Mode (Z)">Zen <kbd>Z</kbd></button>
+    </div>
+  </div>
+</header>
 <main class="wrap">
   <h1>5-Filing Zero-Trust LLM Eval Grader</h1>
   <p class="sub">Before trusting any LLM on a live stock, test it on these 5 historical benchmark filings. Score <strong>&ge; 21 / 25</strong> (and ZERO severe hallucinations) to pass. Saved locally in your browser.</p>
@@ -55,6 +51,12 @@ input[type=text]{background:var(--bg);border:1px solid var(--border);color:var(-
     </table>
   </section>
 </main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational content only</strong> &mdash; runs 100% locally in your browser; never upload real account numbers or PII to public AI tools.</span>
+    <span class="mono">@yourai-investors &bull; AI Lab 01</span>
+  </div>
+</footer>
 <script>
 const CASES = [
   ["01. WorldCom (2002)", "01_worldcom_2002_capex_fraud.md", "Capitalized line costs as CapEx"],
@@ -73,7 +75,7 @@ function render(){
   tb.innerHTML = CASES.map(([name,file,hint], r) => {
     const score = state.checks[r].filter(Boolean).length;
     total += score;
-    return `<tr><td><a href="${file}"><strong>${name}</strong></a><br><span style="font-size:11.5px;color:#94A3B8">${hint}</span></td>` +
+    return `<tr><td><a href="../reader.html?doc=01_Eval_Harness/${file}"><strong>${name}</strong></a><br><span style="font-size:11.5px;color:#94A3B8">${hint}</span></td>` +
       state.checks[r].map((v,c)=>`<td><input type="checkbox" ${v?'checked':''} onchange="state.checks[${r}][${c}]=this.checked;save();render()"></td>`).join("") +
       `<td style="font-family:var(--mono);font-weight:800;color:${score>=4?'#34D399':'#F59E0B'}">${score} / 5</td></tr>`;
   }).join("");

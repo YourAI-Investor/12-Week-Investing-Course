@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zen Prompt &amp; Guide Reader | Zero-Trust AI Lab</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<script>if(localStorage.getItem('yai_zen_mode_v1')==='on')document.documentElement.dataset.zen='on';</script>
+<link rel="stylesheet" href="../assets/zen-course.css">
+<script src="../assets/zen-course.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../assets/logo.svg" alt="">
+      <span>Your AI Investor</span>
+    </a>
+    <nav class="primary-nav" aria-label="Course Sections">
+      <a href="../index.html">Overview</a>
+      <a href="../Course/index.html">Season 1</a>
+      <a href="../Bridge/index.html">Bridge</a>
+      <a href="index.html" class="is-active">AI Lab</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-btn hide-xs" href="index.html">&larr; AI Lab</a>
+      <button class="nav-btn hide-xs" type="button" onclick="window.print()">Print</button>
+      <button class="zen-toggle" type="button" data-zen-toggle aria-pressed="false" title="Toggle Zen Focus Mode (Z)">Zen <kbd>Z</kbd></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="reader-shell">
+    <aside class="reader-nav zen-hide" id="readerNav" aria-label="AI Lab Documents"></aside>
+
+    <article class="reader-article">
+      <div class="reader-toolbar">
+        <span class="reader-path" id="docPath">Loading document...</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a class="btn sm" id="rawLink" href="README.md" target="_blank">Raw .md</a>
+          <button class="btn em-soft sm" type="button" id="copyAllBtn">Copy Markdown</button>
+        </div>
+      </div>
+      <div class="reader-prose" id="docBody">
+        <p style="color:var(--muted)">Loading...</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational content only</strong> &mdash; press <kbd class="kbd-hint">Z</kbd> for distraction-free reading. Never upload private account data to public AI chats.</span>
+    <span class="mono">@yourai-investors &bull; Zen Reader</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const DOC_GROUPS = [
+    {
+      title: 'Overview',
+      items: [
+        ['AI-Lab Overview', 'README.md'],
+      ],
+    },
+    {
+      title: '01 • Eval Harness',
+      items: [
+        ['Eval Harness Guide', '01_Eval_Harness/README.md'],
+        ['01. WorldCom (2002)', '01_Eval_Harness/01_worldcom_2002_capex_fraud.md'],
+        ['02. Amazon (2001)', '01_Eval_Harness/02_amazon_2001_fcf_vs_net_income.md'],
+        ['03. Kodak Value Trap', '01_Eval_Harness/03_kodak_value_trap_revenue_decay.md'],
+        ['04. Enron SPEs', '01_Eval_Harness/04_enron_off_balance_sheet_spe.md'],
+        ['05. Harbor Coffee Sim', '01_Eval_Harness/05_harbor_coffee_circular_revenue_sim.md'],
+      ],
+    },
+    {
+      title: '02 • Mega-Prompts',
+      items: [
+        ['01. Junior Analyst Triage', '02_Mega_Prompts/01_junior_analyst_triage_prompt.md'],
+        ['02. 10-Yr 10-K & DEF 14A Diff', '02_Mega_Prompts/02_ten_year_10k_and_def14a_diff_prompt.md'],
+        ['03. Candor & Scuttlebutt', '02_Mega_Prompts/03_earnings_candor_and_scuttlebutt_prompt.md'],
+        ['04. Role Packs & Verticals', '02_Mega_Prompts/04_role_packs_and_verticals.md'],
+        ['05. AI Disruption & Wrapper', '02_Mega_Prompts/05_ai_disruption_and_wrapper_audit_prompt.md'],
+        ['06. Pre-Mortem & Noise Audit', '02_Mega_Prompts/06_adversarial_premortem_and_noise_audit.md'],
+      ],
+    },
+    {
+      title: '03 • Python Tie-Out',
+      items: [
+        ['Tie-Out CLI Guide', '03_Python_Excel_TieOut/README.md'],
+      ],
+    },
+    {
+      title: '04 • Hygiene Guide',
+      items: [
+        ['Portfolio Hygiene Guide', '04_Portfolio_Hygiene_Audit/README.md'],
+      ],
+    },
+    {
+      title: '05 • Red-Line & Memory',
+      items: [
+        ['Red-Line Policy Guide', '05_Red_Line_Policy_and_Memory/README.md'],
+        ['Personal IC Memory Template', '05_Red_Line_Policy_and_Memory/personal_ic_memory_template.md'],
+        ['Prompt Refresh Changelog', '05_Red_Line_Policy_and_Memory/prompt_refresh_changelog.md'],
+      ],
+    },
+  ];
+
+  const ALL_DOCS = new Set(DOC_GROUPS.flatMap(g => g.items.map(it => it[1])));
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get('doc') || '02_Mega_Prompts/01_junior_analyst_triage_prompt.md';
+  const currentDoc = ALL_DOCS.has(requested) ? requested : '02_Mega_Prompts/01_junior_analyst_triage_prompt.md';
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function resolveLink(href, baseDoc) {
+    if (/^(https?:|mailto:|#)/i.test(href)) return { href, external: /^https?:/i.test(href) };
+    const baseParts = baseDoc.split('/');
+    baseParts.pop();
+    const parts = href.split('#')[0].split('?')[0].split('/');
+    for (const seg of parts) {
+      if (!seg || seg === '.') continue;
+      if (seg === '..') baseParts.pop();
+      else baseParts.push(seg);
+    }
+    const resolved = baseParts.join('/');
+    if (ALL_DOCS.has(resolved)) {
+      return { href: `reader.html?doc=${encodeURIComponent(resolved)}`, external: false };
+    }
+    return { href: href, external: false };
+  }
+
+  function inlineMd(raw, baseDoc) {
+    const codeTokens = [];
+    let s = escHtml(raw).replace(/`([^`]+)`/g, (_, code) => {
+      const idx = codeTokens.push(`<code>${code}</code>`) - 1;
+      return `\u0000CODE${idx}\u0000`;
+    });
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+      const info = resolveLink(url, baseDoc);
+      const target = info.external ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${escHtml(info.href)}"${target}>${label}</a>`;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeTokens[+i]);
+    return s;
+  }
+
+  function parseTable(lines, baseDoc) {
+    const cells = ln => ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    const head = cells(lines[0]);
+    const rows = lines.slice(2).map(cells);
+    const thead = `<thead><tr>${head.map(c => `<th>${inlineMd(c, baseDoc)}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inlineMd(c, baseDoc)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    return `<div class="table-scroll"><table>${thead}${tbody}</table></div>`;
+  }
+
+  function renderMarkdown(md, baseDoc) {
+    const codeBlocks = [];
+    const text = md.replace(/\r\n/g, '\n').replace(/```([^\n]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      const label = (lang || 'prompt').trim() || 'text';
+      const idx = codeBlocks.push({ label, code: code.replace(/\n$/, '') }) - 1;
+      return `\n\u0000BLOCK${idx}\u0000\n`;
+    });
+
+    const lines = text.split('\n');
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const ln = lines[i];
+      const trim = ln.trim();
+      if (!trim) { i++; continue; }
+
+      const blockMatch = trim.match(/^\u0000BLOCK(\d+)\u0000$/);
+      if (blockMatch) {
+        const blk = codeBlocks[+blockMatch[1]];
+        out.push(
+          `<div class="code-block-wrap">` +
+          `<div class="code-block-head"><span>${escHtml(blk.label)}</span>` +
+          `<button type="button" class="copy-btn" data-copy-idx="${+blockMatch[1]}">Copy Prompt</button></div>` +
+          `<pre><code>${escHtml(blk.code)}</code></pre></div>`
+        );
+        i++; continue;
+      }
+
+      const hMatch = trim.match(/^(#{1,4})\s+(.*)$/);
+      if (hMatch) {
+        const lvl = hMatch[1].length;
+        out.push(`<h${lvl}>${inlineMd(hMatch[2], baseDoc)}</h${lvl}>`);
+        i++; continue;
+      }
+
+      if (/^---+$/.test(trim) || /^\*\*\*+$/.test(trim)) {
+        out.push('<hr>');
+        i++; continue;
+      }
+
+      if (trim.startsWith('|') && i + 1 < lines.length && /^\|?[\s:\-|]+\|[\s:\-|]*$/.test(lines[i + 1].trim())) {
+        const tLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) { tLines.push(lines[i]); i++; }
+        out.push(parseTable(tLines, baseDoc));
+        continue;
+      }
+
+      if (trim.startsWith('>')) {
+        const qLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+          i++;
+        }
+        out.push(`<blockquote><p>${qLines.map(q => inlineMd(q, baseDoc)).join('<br>')}</p></blockquote>`);
+        continue;
+      }
+
+      if (/^[-*+]\s+/.test(trim)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+          const itemTxt = lines[i].replace(/^\s*[-*+]\s+/, '').trim();
+          const cb = itemTxt.match(/^\[([ xX])\]\s+(.*)$/);
+          if (cb) {
+            const done = cb[1].toLowerCase() === 'x';
+            items.push(`<li style="list-style:none;margin-left:-14px;"><span style="color:${done ? 'var(--emerald-hi)' : 'var(--muted)'};margin-right:8px;">${done ? '&#9745;' : '&#9744;'}</span>${inlineMd(cb[2], baseDoc)}</li>`);
+          } else {
+            items.push(`<li>${inlineMd(itemTxt, baseDoc)}</li>`);
+          }
+          i++;
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      if (/^\d+\.\s+/.test(trim)) {
+        const items = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          items.push(`<li>${inlineMd(lines[i].replace(/^\s*\d+\.\s+/, '').trim(), baseDoc)}</li>`);
+          i++;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      const pLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,4}\s|>|[-*+]\s|\d+\.\s|---+$|\u0000BLOCK)/.test(lines[i].trim()) &&
+        !(lines[i].trim().startsWith('|') && i + 1 < lines.length && /^\|?[\s:\-|]+\|/.test(lines[i + 1].trim()))
+      ) {
+        pLines.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${pLines.map(p => inlineMd(p, baseDoc)).join('<br>')}</p>`);
+    }
+
+    return { html: out.join('\n'), codeBlocks };
+  }
+
+  async function copyText(txt, btn, defaultLabel) {
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.classList.add('is-copied');
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => {
+      btn.classList.remove('is-copied');
+      btn.textContent = defaultLabel;
+    }, 1800);
+  }
+
+  // Render sidebar
+  const nav = document.getElementById('readerNav');
+  nav.innerHTML = DOC_GROUPS.map(g =>
+    `<div class="reader-group"><div class="reader-group-title">${escHtml(g.title)}</div>` +
+    g.items.map(([lbl, path]) =>
+      `<a href="reader.html?doc=${encodeURIComponent(path)}" class="${path === currentDoc ? 'is-active' : ''}">${escHtml(lbl)}</a>`
+    ).join('') + `</div>`
+  ).join('');
+
+  const docPathEl = document.getElementById('docPath');
+  const rawLink = document.getElementById('rawLink');
+  const docBody = document.getElementById('docBody');
+  const copyAllBtn = document.getElementById('copyAllBtn');
+  docPathEl.textContent = `AI-Lab/${currentDoc}`;
+  rawLink.href = currentDoc;
+
+  let rawMd = '';
+  fetch(currentDoc)
+    .then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.text();
+    })
+    .then(md => {
+      rawMd = md;
+      const titleMatch = md.match(/^#\s+(.+)$/m);
+      if (titleMatch) document.title = `${titleMatch[1].trim()} | AI Lab Zen Reader`;
+      const { html, codeBlocks } = renderMarkdown(md, currentDoc);
+      docBody.innerHTML = html;
+      docBody.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const blk = codeBlocks[+btn.dataset.copyIdx];
+          if (blk) copyText(blk.code, btn, 'Copy Prompt');
+        });
+      });
+      copyAllBtn.addEventListener('click', () => copyText(rawMd, copyAllBtn, 'Copy Markdown'));
+    })
+    .catch(() => {
+      docBody.innerHTML =
+        `<div class="alert am"><strong>Local file preview notice:</strong> Browsers block local <code>fetch()</code> when opened directly via <code>file://</code>. ` +
+        `Open this page on GitHub Pages (HTTPS) or a local server — or view the <a href="${escHtml(currentDoc)}" target="_blank">raw Markdown file directly</a>.</div>`;
+    });
+})();
+</script>
+</body>
+</html>

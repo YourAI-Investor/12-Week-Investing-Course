@@ -4,37 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whole-Portfolio Hygiene Auditor (Indexers &amp; Stock Pickers) | AI Lab</title>
-<style>
-:root{--bg:#0B1220;--surface:#131C2E;--border:#23324D;--em:#10B981;--em-hi:#34D399;--am:#F59E0B;--cr:#EF4444;--ivory:#F8FAFC;--text:#E2E8F0;--muted:#94A3B8;--r:12px;--font:"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5}
-a{color:#6EE7B7;text-decoration:none}
-.topbar{background:rgba(11,18,32,.95);border-bottom:1px solid var(--border);position:sticky;top:0}
-.topbar-in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer}
-.btn.em{background:var(--em);color:#052E16;border-color:var(--em);font-weight:700}
-.wrap{max-width:1200px;margin:0 auto;padding:24px 20px 44px}
-h1{font-size:26px;color:var(--ivory);margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:16px;max-width:780px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:16px}
-.kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
-.kl{font-size:10.5px;color:var(--muted);text-transform:uppercase}
-.kv{font-size:21px;font-weight:850;font-family:var(--mono);color:var(--ivory)}
-.kv.em{color:var(--em-hi)}.kv.am{color:var(--am)}.kv.cr{color:#F87171}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:7px;border-bottom:1px solid var(--border);text-align:left}
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--ivory);border-radius:6px;padding:5px 7px;font-size:12.5px}
-.alert{padding:10px 12px;border-radius:8px;background:rgba(245,158,11,.12);border-left:3px solid var(--am);font-size:13px;margin-bottom:8px}
-.ok{padding:10px 12px;border-radius:8px;background:rgba(16,185,129,.12);border-left:3px solid var(--em);font-size:13px;margin-bottom:8px}
-</style>
+<link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+<script>if(localStorage.getItem('yai_zen_mode_v1')==='on')document.documentElement.dataset.zen='on';</script>
+<link rel="stylesheet" href="../../assets/zen-course.css">
+<script src="../../assets/zen-course.js" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <a style="color:#F8FAFC;font-weight:800" href="../index.html">▲ AI LAB — PORTFOLIO HYGIENE</a>
-  <div style="display:flex;gap:8px"><a class="btn" href="../index.html">← AI Lab Hub</a><a class="btn" href="sample_portfolio_audit.csv" download>Sample CSV</a></div>
-</div></header>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../index.html">
+      <img class="brand-logo" src="../../assets/logo.svg" alt="">
+      <span>Your AI Investor</span>
+    </a>
+    <nav class="primary-nav" aria-label="Course Sections">
+      <a href="../../index.html">Overview</a>
+      <a href="../../Course/index.html">Season 1</a>
+      <a href="../../Bridge/index.html">Bridge</a>
+      <a href="../index.html" class="is-active">AI Lab</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-btn hide-xs" href="sample_portfolio_audit.csv" download>Sample CSV</a>
+      <button class="nav-btn hide-xs" type="button" onclick="window.print()">Print</button>
+      <button class="zen-toggle" type="button" data-zen-toggle aria-pressed="false" title="Toggle Zen Focus Mode (Z)">Zen <kbd>Z</kbd></button>
+    </div>
+  </div>
+</header>
 <main class="wrap">
   <h1>Whole-Portfolio Hygiene Auditor</h1>
   <p class="sub">Built for the 85%–100% Indexers AND Stock Pickers! Runs 100% locally in your browser (never upload real account numbers or PII to public LLMs).</p>
@@ -69,6 +63,12 @@ input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(-
 
   <section class="card"><div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#F8FAFC;margin-bottom:10px">Automated Hygiene Flags</div><div id="flags"></div></section>
 </main>
+<footer class="footer">
+  <div class="footer-in">
+    <span><strong>Educational content only</strong> &mdash; runs 100% locally in your browser; never upload real account numbers or PII to public AI tools.</span>
+    <span class="mono">@yourai-investors &bull; AI Lab 04</span>
+  </div>
+</footer>
 <script>
 let rows = [
   {t:"VTI", name:"US Total Market ETF", val:4500, er:0.03, tgt:45, mag:28, bkt:"Core"},
@@ -81,13 +81,13 @@ const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 function draw(){
   const tb = document.getElementById("tbody");
   tb.innerHTML = rows.map((r,i)=>`<tr>
-    <td style="width:95px"><input value="${r.t}" data-i="${i}" data-k="t"></td>
-    <td><input value="${r.name}" data-i="${i}" data-k="name"></td>
-    <td style="width:105px"><input type="number" value="${r.val}" data-i="${i}" data-k="val" min="0"></td>
-    <td style="width:80px"><input type="number" value="${r.er}" data-i="${i}" data-k="er" step="0.01" min="0"></td>
-    <td style="width:85px"><input type="number" value="${r.tgt}" data-i="${i}" data-k="tgt" step="0.5" min="0"></td>
-    <td style="width:95px"><input type="number" value="${r.mag}" data-i="${i}" data-k="mag" step="1" min="0" max="100"></td>
-    <td style="width:95px"><input value="${r.bkt}" data-i="${i}" data-k="bkt"></td>
+    <td style="min-width:110px"><input value="${r.t}" data-i="${i}" data-k="t"></td>
+    <td style="min-width:210px"><input value="${r.name}" data-i="${i}" data-k="name"></td>
+    <td style="min-width:105px"><input type="number" value="${r.val}" data-i="${i}" data-k="val" min="0"></td>
+    <td style="min-width:92px"><input type="number" value="${r.er}" data-i="${i}" data-k="er" step="0.01" min="0"></td>
+    <td style="min-width:85px"><input type="number" value="${r.tgt}" data-i="${i}" data-k="tgt" step="0.5" min="0"></td>
+    <td style="min-width:92px"><input type="number" value="${r.mag}" data-i="${i}" data-k="mag" step="1" min="0" max="100"></td>
+    <td style="min-width:100px"><input value="${r.bkt}" data-i="${i}" data-k="bkt"></td>
     <td style="width:40px"><button class="btn" type="button" onclick="rows.splice(${i},1);draw();calc()">✕</button></td>
   </tr>`).join("");
   tb.querySelectorAll("input").forEach(inp => inp.addEventListener("input", e=>{

@@ -3,484 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>12-Week Interactive Investing Toolkit Hub | Your AI Investor</title>
-<style>
-:root {
-  --bg: #0B1220;
-  --surface: #131C2E;
-  --surface-2: #18233A;
-  --border: #23324D;
-  --border-hi: #334A70;
-  --emerald: #10B981;
-  --emerald-soft: rgba(16,185,129,0.14);
-  --amber: #F59E0B;
-  --amber-soft: rgba(245,158,11,0.14);
-  --crimson: #EF4444;
-  --crimson-soft: rgba(239,68,68,0.14);
-  --sky: #38BDF8;
-  --ivory: #F8FAFC;
-  --text: #E2E8F0;
-  --muted: #94A3B8;
-  --radius: 12px;
-  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --mono: "SF Mono", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 14px;
-  line-height: 1.5;
-  min-height: 100vh;
-}
-body {
-  background:
-    radial-gradient(circle at 90% 0%, rgba(16,185,129,0.08), transparent 36%),
-    radial-gradient(circle at 5% 95%, rgba(245,158,11,0.05), transparent 32%),
-    var(--bg);
-  display: flex;
-  flex-direction: column;
-}
-a { color: #6EE7B7; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.topbar {
-  background: rgba(11,18,32,0.92);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(8px);
-}
-.topbar-in {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ivory);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 0.4px;
-}
-.brand:hover { text-decoration: none; }
-.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.nav-btn:hover { border-color: var(--emerald); color: var(--ivory); text-decoration: none; background: var(--surface-2); }
-.nav-btn.primary { background: var(--emerald); color: #052E16; border-color: var(--emerald); font-weight: 700; }
-.nav-btn.primary:hover { background: #34D399; }
-.nav-btn.warn { border-color: rgba(245,158,11,0.5); color: #FCD34D; }
-.container {
-  max-width: 1240px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 22px 20px 36px;
-  flex: 1;
-}
-.hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 6px;
-}
-.pill {
-  padding: 2px 8px;
-  border-radius: 99px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-.pill-em { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.4); }
-.pill-am { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
-.pill-cr { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
-.pill-sl { background: rgba(148,163,184,0.14); color: #CBD5E1; border: 1px solid var(--border); }
-h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 850; color: var(--ivory); letter-spacing: -0.4px; line-height: 1.15; }
-.subtitle { color: var(--muted); font-size: 13.5px; margin-top: 5px; max-width: 720px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.grid-sidebar { display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
-@media (max-width: 960px) {
-  .grid-sidebar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-}
-.card-title {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: var(--ivory);
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.kpi {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-.kpi .k-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.kpi .k-val { font-size: 22px; font-weight: 850; color: var(--ivory); margin-top: 3px; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.kpi .k-val.em { color: var(--emerald); }
-.kpi .k-val.am { color: var(--amber); }
-.kpi .k-val.cr { color: #F87171; }
-.kpi .k-val.sk { color: var(--sky); }
-.kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-.field { margin-bottom: 12px; }
-.field:last-child { margin-bottom: 0; }
-.field label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: #CBD5E1;
-  margin-bottom: 4px;
-  gap: 6px;
-}
-.field label span.val { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
-input[type="number"], input[type="text"], input[type="date"], select, textarea {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--ivory);
-  padding: 8px 10px;
-  font-size: 13px;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.15s;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
-textarea { resize: vertical; min-height: 60px; }
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--emerald);
-  cursor: pointer;
-}
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--ivory);
-  font-size: 12.5px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: 0.15s;
-}
-.btn:hover { border-color: var(--emerald); }
-.btn.em { background: var(--emerald); color: #052E16; border-color: var(--emerald); }
-.btn.em:hover { background: #34D399; }
-.btn.am { background: var(--amber); color: #1C1917; border-color: var(--amber); }
-.btn.cr { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
-.btn.sm { padding: 4px 9px; font-size: 11.5px; }
-.btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: #6EE7B7; }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-th {
-  text-align: left;
-  padding: 8px 9px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.45px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border-hi);
-  background: rgba(11,18,32,0.5);
-}
-td {
-  padding: 7px 9px;
-  border-bottom: 1px solid rgba(35,50,77,0.65);
-  vertical-align: top;
-}
-th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
-.pos { color: #34D399; font-weight: 700; }
-.warn { color: #FBBF24; font-weight: 700; }
-.neg { color: #F87171; font-weight: 700; }
-.alert {
-  border-radius: 9px;
-  padding: 10px 12px;
-  font-size: 12.5px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  margin-top: 8px;
-}
-.alert.em { background: var(--emerald-soft); border-color: rgba(16,185,129,0.45); color: #D1FAE5; }
-.alert.am { background: var(--amber-soft); border-color: rgba(245,158,11,0.45); color: #FEF3C7; }
-.alert.cr { background: var(--crimson-soft); border-color: rgba(239,68,68,0.45); color: #FEE2E2; }
-.chart-wrap {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  overflow: hidden;
-}
-.chart-wrap svg { display: block; width: 100%; height: auto; }
-.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
-.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-.table-scroll { overflow-x: auto; }
-.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
-.footer {
-  border-top: 1px solid var(--border);
-  background: rgba(11,18,32,0.85);
-  padding: 14px 20px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.footer-in {
-  max-width: 1240px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-@media print {
-  .topbar, .no-print, .nav-links, .footer .print-hide { display: none !important; }
-  body { background: #FFFFFF !important; color: #0F172A !important; }
-  .card, .kpi, .chart-wrap { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
-  h1, .card-title, .kpi .k-val, th { color: #0F172A !important; }
-  .subtitle, .note, .kpi .k-lbl { color: #475569 !important; }
-}
-</style>
+<title>Season 1: 12-Week Interactive Investing Hub | Your AI Investor</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<script>if(localStorage.getItem('yai_zen_mode_v1')==='on')document.documentElement.dataset.zen='on';</script>
+<link rel="stylesheet" href="../assets/zen-course.css">
+<script src="../assets/zen-course.js" defer></script>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
-  <rect width="40" height="40" rx="9" fill="#131C2E" stroke="#10B981" stroke-width="2.2"/>
-  <path d="M8 28 L16 21 L22 24 L31 11" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="31" cy="11" r="3.2" fill="#F59E0B"/>
-</svg><span>YOUR AI INVESTOR</span></a>
-    <nav class="nav-links">
-      
-      
-      
-      
-      <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../assets/logo.svg" alt="">
+      <span>Your AI Investor</span>
+    </a>
+    <nav class="primary-nav" aria-label="Course Sections">
+      <a href="../index.html">Overview</a>
+      <a href="index.html" class="is-active">Season 1</a>
+      <a href="../Bridge/index.html">Bridge</a>
+      <a href="../AI-Lab/index.html">AI Lab</a>
     </nav>
+    <div class="nav-tools">
+      <button class="nav-btn hide-xs" type="button" onclick="window.print()">Print</button>
+      <button class="zen-toggle" type="button" data-zen-toggle aria-pressed="false" title="Toggle Zen Focus Mode (Z)">Zen <kbd>Z</kbd></button>
+    </div>
   </div>
 </header>
+
 <main class="container">
   <section class="hero">
     <div>
-      <div class="eyebrow"><span>@yourai-investors</span> <span class="pill pill-em">Course Hub</span></div>
-      <h1>12-Week Interactive Investing Toolkit Hub</h1>
-      <p class="subtitle">All 12 offline financial calculators, printable 1-page PDF Cheat Sheets, the 13-page Master Field Manual, and your $10,000 Sandbox Portfolio tracker.</p>
+      <div class="eyebrow">
+        <span class="eyebrow-chevron" aria-hidden="true">
+          <svg width="14" height="12" viewBox="0 0 18 16" fill="none">
+            <path d="M2 13L9 6L16 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 8L9 1L16 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Season 1 &bull; 12-Week Course</span>
+      </div>
+      <h1>12-Week Interactive Investing Hub</h1>
+      <p class="subtitle">Twelve calm, offline calculators paired with 1-page printable field sheets — built to turn complex investing math into clear intuition.</p>
     </div>
-    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span class="pill pill-am">100% Offline • Zero Tracking</span>
+
+    <div class="progress-pill">
+      <div class="progress-pill-top">
+        <span class="progress-label"><span id="progCount">0</span> / 12 completed &bull; <span id="progPct" style="color:var(--emerald-hi)">0%</span></span>
+        <button class="btn ghost sm zen-hide" type="button" id="resetBtn" style="padding:2px 6px;font-size:11px">Reset</button>
+      </div>
+      <div class="progress-rail"><div class="progress-fill" id="progBar"></div></div>
     </div>
   </section>
-  
-    <div class="card" style="margin-bottom:18px;background:linear-gradient(135deg,#131C2E 0%,#0F2334 100%);border-color:#2D4A68;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-        <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;color:#6EE7B7;">12-Week Progress Tracker (Saved Locally)</div>
-          <div style="font-size:19px;font-weight:850;color:#F8FAFC;margin-top:2px;"><span id="progCount">0</span> / 12 Weeks Completed &nbsp; <span id="progPct" class="mono" style="color:#F59E0B;">0%</span></div>
-        </div>
-        <div class="btn-row" style="margin-top:0;">
-          <a class="btn em" href="Your_AI_Investor_12Week_Field_Manual.pdf" target="_blank">Master 13-Page Field Manual PDF</a>
-          <a class="btn em" href="Your_AI_Investor_Sandbox_Portfolio.xlsx" download="Your_AI_Investor_Sandbox_Portfolio.xlsx">Download $10k Excel Workbook (.xlsx)</a>
-          <a class="btn am" href="sandbox_portfolio_tracker.csv" download="sandbox_portfolio_tracker.csv">Download CSV</a>
-          <a class="btn" href="Season1_Errata_Top100_Addendum.pdf" target="_blank">Top-100 Errata PDF</a>
-          <a class="btn" href="../Bridge/B01_Emergency_Debt_Tax_Gate/b01_debt_shield_tax_router.html">Bridge Gate (B01–B02)</a>
-          <a class="btn em" href="../AI-Lab/index.html">Season 2: AI Lab →</a>
-          <button class="btn cr" type="button" id="resetBtn">Reset Progress</button>
-        </div>
-      </div>
-      <div style="width:100%;height:12px;background:#0B1220;border:1px solid #23324D;border-radius:99px;overflow:hidden;">
-        <div id="progBar" style="height:100%;width:0%;background:linear-gradient(90deg,#10B981,#34D399,#F59E0B);transition:width 0.3s ease;"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;">
-        <div class="tabs" style="margin-bottom:0;" id="actTabs">
-          <button class="btn sm active" data-act="ALL">All 12 Weeks</button>
-          <button class="btn sm" data-act="Act I">Act I • Foundations</button>
-          <button class="btn sm" data-act="Act II">Act II • Analysis</button>
-          <button class="btn sm" data-act="Act III">Act III • Valuation &amp; Risk</button>
-          <button class="btn sm" data-act="Act IV">Act IV • Mastery</button>
-        </div>
-        <input type="text" id="searchBox" placeholder="Search topic, tool, DCF, moat..." style="max-width:260px;">
-      </div>
-    </div>
 
-    <div id="cardsGrid" class="grid-3"></div>
+  <div class="resource-strip zen-hide" aria-label="Course companion files">
+    <a class="resource-chip" href="Your_AI_Investor_12Week_Field_Manual.pdf" target="_blank">
+      <span>13-Page Field Manual</span><span class="ext">PDF</span>
+    </a>
+    <a class="resource-chip" href="Your_AI_Investor_Sandbox_Portfolio.xlsx" download="Your_AI_Investor_Sandbox_Portfolio.xlsx">
+      <span>$10k Sandbox Workbook</span><span class="ext">XLSX</span>
+    </a>
+    <a class="resource-chip" href="Season1_Errata_Top100_Addendum.pdf" target="_blank">
+      <span>Top-100 Audit Errata</span><span class="ext" style="color:var(--amber-hi)">PDF</span>
+    </a>
+    <a class="resource-chip" href="sandbox_portfolio_tracker.csv" download="sandbox_portfolio_tracker.csv">
+      <span>Portfolio Tracker</span><span class="ext">CSV</span>
+    </a>
+  </div>
 
-    <div class="grid-2" style="margin-top:18px;">
-      <div class="card">
-        <div class="card-title">How to Use This Offline Toolkit</div>
-        <ol style="padding-left:18px;font-size:13px;color:#CBD5E1;display:flex;flex-direction:column;gap:6px;">
-          <li>Watch the week's episode on <strong>@yourai-investors</strong> and pause for the blind challenges.</li>
-          <li>Print or keep open the week's <strong>1-page PDF Field Sheet</strong> for formulas &amp; checklists.</li>
-          <li>Run real numbers (or <em>Harbor Coffee Roasters</em> practice data) in the week's <strong>HTML calculator</strong>.</li>
-          <li>Log every paper trade in <span class="mono">sandbox_portfolio_tracker.csv</span> and your pre-mortem in Week 10.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <div class="card-title">Privacy &amp; Data Guarantees</div>
-        <ul style="padding-left:18px;font-size:13px;color:#CBD5E1;display:flex;flex-direction:column;gap:6px;">
-          <li><strong>Zero External CDNs:</strong> Works completely offline on airplanes or local desktops.</li>
-          <li><strong>Zero Accounts or Telemetry:</strong> Progress, watchlists &amp; IPS stay in your browser's <span class="mono">localStorage</span>.</li>
-          <li><strong>Export Anytime:</strong> Download CSV, JSON, Markdown, or Print-to-PDF directly from every tool.</li>
-        </ul>
-      </div>
+  <div class="filter-bar">
+    <div class="tabs" style="margin-bottom:0" id="actTabs">
+      <button class="btn sm active" type="button" data-act="ALL">All 12</button>
+      <button class="btn sm" type="button" data-act="Act I">Act I &bull; Foundations</button>
+      <button class="btn sm" type="button" data-act="Act II">Act II &bull; Analysis</button>
+      <button class="btn sm" type="button" data-act="Act III">Act III &bull; Valuation &amp; Risk</button>
+      <button class="btn sm" type="button" data-act="Act IV">Act IV &bull; Mastery</button>
     </div>
-    
+    <div class="search-wrap">
+      <input type="text" id="searchBox" placeholder="Search weeks, DCF, moat..." aria-label="Search modules">
+      <span class="kbd-hint">/</span>
+    </div>
+  </div>
+
+  <div id="cardsGrid" class="grid-3"></div>
+
+  <section class="guide-strip zen-hide" aria-label="How to use this toolkit">
+    <div>
+      <span class="g-num">01</span>
+      <h3>Watch &amp; Pause</h3>
+      <p>Follow each weekly episode on <strong>@yourai-investors</strong> and lock in your guess during the blind challenges.</p>
+    </div>
+    <div>
+      <span class="g-num">02</span>
+      <h3>Test the Math Locally</h3>
+      <p>Open the week's interactive calculator and keep its 1-page PDF open beside you. Press <kbd class="kbd-hint">Z</kbd> for distraction-free focus.</p>
+    </div>
+    <div>
+      <span class="g-num">03</span>
+      <h3>Private by Design</h3>
+      <p>Zero CDNs, zero accounts, zero telemetry. Progress, journal entries, and IPS drafts stay solely in your browser.</p>
+    </div>
+  </section>
 </main>
+
 <footer class="footer">
   <div class="footer-in">
-    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only — not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations and do not guarantee future results.</span>
-    <span class="mono">@yourai-investors • 12-Week Toolkit</span>
+    <span><strong>Educational Disclaimer:</strong> For educational and informational purposes only &mdash; not personalized financial, investment, tax, or legal advice. Modeled figures are illustrative approximations.</span>
+    <span class="mono">@yourai-investors &bull; Season 1</span>
   </div>
 </footer>
+
 <script>
+const MODULES = [
+  {"week": "W01", "act": "Act I", "title": "Money, Inflation & Compounding", "tool": "w01_wealth_inflation_simulator.html", "pdf": "W01_Money_Inflation_Compounding_CheatSheet.pdf", "desc": "Compare Cash vs 4–12% nominal & real growth over 5–40 years."},
+  {"week": "W02", "act": "Act I", "title": "Four Economic Seasons Dashboard", "tool": "w02_macro_seasons_dashboard.html", "pdf": "W02_Four_Economic_Seasons_Matrix.pdf", "desc": "Classify the macro regime using 4 live indicators.", "errata": "Macro risk map, not timing"},
+  {"week": "W03", "act": "Act I", "title": "Portfolio Mix Sandbox", "tool": "w03_portfolio_mix_sandbox.html", "pdf": "W03_Asset_Class_Risk_Ladder.pdf", "desc": "Allocate Stocks/Bonds/REITs/Gold/Cash summing to 100%."},
+  {"week": "W04", "act": "Act II", "title": "Financial Statement X-Ray", "tool": "w04_financial_xray_diagnostic.html", "pdf": "W04_15Min_Financial_Statement_XRay.pdf", "desc": "Enter 8 numbers to spot margins, FCF conversion & red flags.", "errata": "+ DEF 14A proxy check"},
+  {"week": "W05", "act": "Act II", "title": "Buffett 5-Moat Grader", "tool": "w05_buffett_moat_grader.html", "pdf": "W05_Buffett_5Moat_Quality_Scorecard.pdf", "desc": "Score 0–100 across 5 moats & ROIC with live SVG radar chart.", "errata": "+ Moat trend & AI risk"},
+  {"week": "W06", "act": "Act II", "title": "Multi-Bagger Runway Calc", "tool": "w06_multibagger_runway_calc.html", "pdf": "W06_MultiBagger_DNA_Checklist.pdf", "desc": "Decompose 5/10-yr returns into Revenue, Margin, Multiple & SBC."},
+  {"week": "W07", "act": "Act III", "title": "Reverse DCF Calculator", "tool": "w07_reverse_dcf_calculator.html", "pdf": "W07_Valuation_Multiples_ReverseDCF_Guide.pdf", "desc": "Solve market-implied FCF growth rate & Bear/Base/Bull MoS.", "errata": "+ Base rates & Too Hard"},
+  {"week": "W08", "act": "Act III", "title": "Dividend & Bond Simulator", "tool": "w08_dividend_bond_simulator.html", "pdf": "W08_CashFlow_FixedIncome_Survival_Guide.pdf", "desc": "20-yr Yield-on-Cost trap vs grower + Bond Duration rate shock."},
+  {"week": "W09", "act": "Act III", "title": "Position Sizing & Drawdown", "tool": "w09_position_sizing_drawdown_calc.html", "pdf": "W09_Never_Blow_Up_Risk_Playbook.pdf", "desc": "Loaded-Coin Kelly sim, Drawdown table & Conviction Tier caps.", "errata": "Default flat 1%–3% caps"},
+  {"week": "W10", "act": "Act IV", "title": "Decision Journal & Pre-Mortem", "tool": "w10_decision_journal_premortem.html", "pdf": "W10_10_Investor_Biases_AntiPanic_Card.pdf", "desc": "Save thesis, bias audit & pre-mortem to localStorage + export.", "errata": "+ Noise audit & Podium"},
+  {"week": "W11", "act": "Act IV", "title": "Fee Drag & Rebalancer", "tool": "w11_fee_drag_rebalancer.html", "pdf": "W11_Core_Satellite_Sell_Discipline.pdf", "desc": "30-yr Fee Vampire visualizer + tax-smart rebalance calculator.", "errata": "Track A 100% Index = A+"},
+  {"week": "W12", "act": "Act IV", "title": "Crisis Stress-Test & IPS", "tool": "w12_crisis_stress_tester_ips.html", "pdf": "W12_Personal_IPS_Investment_Memo.pdf", "desc": "4-crisis historical stress test + printable Personal IPS builder."}
+];
+const STORAGE_KEY = 'yai_course_progress_v1';
+let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let activeAct = 'ALL';
+let query = '';
 
-    const MODULES = [{"week": "W01", "act": "Act I", "title": "Money, Inflation & Compounding", "tool": "w01_wealth_inflation_simulator.html", "pdf": "W01_Money_Inflation_Compounding_CheatSheet.pdf", "desc": "Compare Cash vs 4\u201312% nominal & real growth over 5\u201340 years."}, {"week": "W02", "act": "Act I", "title": "Four Economic Seasons Dashboard", "tool": "w02_macro_seasons_dashboard.html", "pdf": "W02_Four_Economic_Seasons_Matrix.pdf", "desc": "Classify the macro regime using 4 live indicators."}, {"week": "W03", "act": "Act I", "title": "Portfolio Mix Sandbox", "tool": "w03_portfolio_mix_sandbox.html", "pdf": "W03_Asset_Class_Risk_Ladder.pdf", "desc": "Allocate Stocks/Bonds/REITs/Gold/Cash summing to 100%."}, {"week": "W04", "act": "Act II", "title": "Financial Statement X-Ray", "tool": "w04_financial_xray_diagnostic.html", "pdf": "W04_15Min_Financial_Statement_XRay.pdf", "desc": "Enter 8 numbers to spot margins, FCF conversion & red flags."}, {"week": "W05", "act": "Act II", "title": "Buffett 5-Moat Grader", "tool": "w05_buffett_moat_grader.html", "pdf": "W05_Buffett_5Moat_Quality_Scorecard.pdf", "desc": "Score 0\u2013100 across 5 moats & ROIC with live SVG radar chart."}, {"week": "W06", "act": "Act II", "title": "Multi-Bagger Runway Calc", "tool": "w06_multibagger_runway_calc.html", "pdf": "W06_MultiBagger_DNA_Checklist.pdf", "desc": "Decompose 5/10-yr returns into Revenue, Margin, Multiple & SBC."}, {"week": "W07", "act": "Act III", "title": "Reverse DCF Calculator", "tool": "w07_reverse_dcf_calculator.html", "pdf": "W07_Valuation_Multiples_ReverseDCF_Guide.pdf", "desc": "Solve market-implied FCF growth rate & Bear/Base/Bull MoS."}, {"week": "W08", "act": "Act III", "title": "Dividend & Bond Simulator", "tool": "w08_dividend_bond_simulator.html", "pdf": "W08_CashFlow_FixedIncome_Survival_Guide.pdf", "desc": "20-yr Yield-on-Cost trap vs grower + Bond Duration rate shock."}, {"week": "W09", "act": "Act III", "title": "Position Sizing & Drawdown", "tool": "w09_position_sizing_drawdown_calc.html", "pdf": "W09_Never_Blow_Up_Risk_Playbook.pdf", "desc": "Loaded-Coin Kelly sim, Drawdown table & Conviction Tier caps."}, {"week": "W10", "act": "Act IV", "title": "Decision Journal & Pre-Mortem", "tool": "w10_decision_journal_premortem.html", "pdf": "W10_10_Investor_Biases_AntiPanic_Card.pdf", "desc": "Save thesis, bias audit & pre-mortem to localStorage + export."}, {"week": "W11", "act": "Act IV", "title": "Fee Drag & Rebalancer", "tool": "w11_fee_drag_rebalancer.html", "pdf": "W11_Core_Satellite_Sell_Discipline.pdf", "desc": "30-yr Fee Vampire visualizer + tax-smart rebalance calculator."}, {"week": "W12", "act": "Act IV", "title": "Crisis Stress-Test & IPS", "tool": "w12_crisis_stress_tester_ips.html", "pdf": "W12_Personal_IPS_Investment_Memo.pdf", "desc": "4-crisis historical stress test + printable Personal IPS builder."}];
-    const STORAGE_KEY = 'yai_course_progress_v1';
-    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    let activeAct = 'ALL';
-    let query = '';
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (_) {}
+}
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
-    }
+function updateProgress() {
+  const n = doneSet.size;
+  const pct = Math.round((n / MODULES.length) * 100);
+  document.getElementById('progCount').textContent = n;
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('progBar').style.width = pct + '%';
+}
 
-    function updateProgress() {
-      const n = doneSet.size;
-      const pct = Math.round((n / MODULES.length) * 100);
-      document.getElementById('progCount').textContent = n;
-      document.getElementById('progPct').textContent = pct + '%';
-      document.getElementById('progBar').style.width = pct + '%';
-    }
-
-    function actColor(act) {
-      if (act === 'Act I') return 'pill-em';
-      if (act === 'Act II') return 'pill-am';
-      if (act === 'Act III') return 'pill-sl';
-      return 'pill-cr';
-    }
-
-    function render() {
-      const grid = document.getElementById('cardsGrid');
-      const q = query.trim().toLowerCase();
-      const filtered = MODULES.filter(m => {
-        if (activeAct !== 'ALL' && m.act !== activeAct) return false;
-        if (!q) return true;
-        return (m.week + ' ' + m.act + ' ' + m.title + ' ' + m.desc).toLowerCase().includes(q);
-      });
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:#94A3B8;">No weeks match your search.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(m => {
-        const checked = doneSet.has(m.week);
-        return `
-          <article class="card" style="display:flex;flex-direction:column;gap:10px;border-color:${checked ? '#10B981' : '#23324D'};background:${checked ? 'linear-gradient(180deg,rgba(16,185,129,0.08),#131C2E)' : '#131C2E'};">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <div style="display:flex;align-items:center;gap:7px;">
-                <span class="mono" style="font-weight:850;font-size:15px;color:#F8FAFC;">${m.week}</span>
-                <span class="pill ${actColor(m.act)}">${m.act}</span>
-              </div>
-              <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:${checked ? '#6EE7B7' : '#94A3B8'};cursor:pointer;">
-                <input type="checkbox" data-wk="${m.week}" ${checked ? 'checked' : ''} style="accent-color:#10B981;width:15px;height:15px;cursor:pointer;">
-                ${checked ? 'Done' : 'Mark'}
-              </label>
-            </div>
-            <div>
-              <h2 style="font-size:16px;font-weight:800;color:#F8FAFC;line-height:1.25;">${m.title}</h2>
-              <p style="font-size:12.5px;color:#94A3B8;margin-top:5px;">${m.desc}</p>
-            </div>
-            <div class="btn-row" style="margin-top:auto;">
-              <a class="btn em sm" href="Week-${m.week.slice(1)}/${m.tool}">Open Calculator →</a>
-              <a class="btn sm" href="Week-${m.week.slice(1)}/${m.pdf}" target="_blank">1-Page PDF</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-      grid.querySelectorAll('input[data-wk]').forEach(cb => {
-        cb.addEventListener('change', (e) => {
-          const wk = e.target.dataset.wk;
-          if (e.target.checked) doneSet.add(wk); else doneSet.delete(wk);
-          save(); updateProgress(); render();
-        });
-      });
-    }
-
-    document.querySelectorAll('#actTabs button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#actTabs button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeAct = btn.dataset.act;
-        render();
-      });
+function render() {
+  const grid = document.getElementById('cardsGrid');
+  const q = query.trim().toLowerCase();
+  const filtered = MODULES.filter(m => {
+    if (activeAct !== 'ALL' && m.act !== activeAct) return false;
+    if (!q) return true;
+    return (m.week + ' ' + m.act + ' ' + m.title + ' ' + m.desc + ' ' + (m.errata || '')).toLowerCase().includes(q);
+  });
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:38px;">No weeks match your search. Press Escape to clear or click All 12.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(m => {
+    const checked = doneSet.has(m.week);
+    const errataHtml = m.errata
+      ? `<a class="mod-errata" href="Season1_Errata_Top100_Addendum.pdf" target="_blank" title="See Top-100 Investor Audit Addendum">Errata &bull; ${m.errata}</a>`
+      : '';
+    return `
+      <article class="mod-card ${checked ? 'is-done' : ''}">
+        <div class="mod-top">
+          <div class="mod-id">
+            <span class="mod-week">${m.week}</span>
+            <span class="mod-act">${m.act}</span>
+          </div>
+          <button type="button" class="done-toggle ${checked ? 'is-done' : ''}" data-wk="${m.week}" aria-label="Mark ${m.week} ${checked ? 'incomplete' : 'complete'}" aria-pressed="${checked ? 'true' : 'false'}">${checked ? '&#10003;' : ''}</button>
+        </div>
+        <div>
+          <h2>${m.title}</h2>
+          <p style="margin-top:6px;">${m.desc}</p>
+        </div>
+        ${errataHtml}
+        <div class="mod-actions">
+          <a class="mod-open" href="Week-${m.week.slice(1)}/${m.tool}">Open Calculator &rarr;</a>
+          <a class="mod-pdf" href="Week-${m.week.slice(1)}/${m.pdf}" target="_blank">PDF</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+  grid.querySelectorAll('button[data-wk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wk = btn.dataset.wk;
+      if (doneSet.has(wk)) doneSet.delete(wk); else doneSet.add(wk);
+      save(); updateProgress(); render();
     });
-    document.getElementById('searchBox').addEventListener('input', (e) => {
-      query = e.target.value;
-      render();
-    });
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      if (confirm('Reset all 12-week progress checkmarks?')) {
-        doneSet.clear(); save(); updateProgress(); render();
-      }
-    });
-    updateProgress();
+  });
+}
+
+document.querySelectorAll('#actTabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#actTabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeAct = btn.dataset.act;
     render();
-    
+  });
+});
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  query = e.target.value;
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset all 12-week progress checkmarks?')) {
+    doneSet.clear(); save(); updateProgress(); render();
+  }
+});
+updateProgress();
+render();
 </script>
 </body>
 </html>

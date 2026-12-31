@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Your AI Investor Emblem">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#182742" />
+      <stop offset="68%" stop-color="#0E1729" />
+      <stop offset="100%" stop-color="#0B1220" />
+    </radialGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Slate Canvas (circular-crop safe) -->
+  <rect width="800" height="800" fill="url(#bgGlow)" />
+
+  <!-- Subtle Outer Compass Ring (clean at 48x48) -->
+  <circle cx="400" cy="400" r="326" fill="none" stroke="#23324D" stroke-width="14" />
+  <circle cx="400" cy="400" r="292" fill="#131C2E" opacity="0.65" />
+
+  <!-- Geometric Pillar Bars inside Hexagon/Shield (minimalist, bold weight) -->
+  <rect x="228" y="476" width="66" height="106" rx="14" fill="#23324D" />
+  <rect x="318" y="408" width="66" height="174" rx="14" fill="#2D4266" />
+  <rect x="408" y="328" width="66" height="254" rx="14" fill="url(#emeraldGrad)" opacity="0.38" />
+
+  <!-- Crisp Rising Exponential Compounding Curve + Arrowhead -->
+  <path
+    d="M 196 544 C 296 530, 384 468, 466 346 C 504 290, 536 244, 560 218"
+    fill="none"
+    stroke="url(#emeraldGrad)"
+    stroke-width="46"
+    stroke-linecap="round"
+    filter="url(#softGlow)"
+  />
+  <path
+    d="M 476 226 L 584 196 L 566 306"
+    fill="none"
+    stroke="url(#emeraldGrad)"
+    stroke-width="44"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Amber Signal Node (Institutional Decision Point / Peak Signal) -->
+  <circle cx="584" cy="196" r="26" fill="url(#amberGrad)" />
+  <circle cx="584" cy="196" r="10" fill="#0B1220" />
+
+  <!-- Subtle Horizontal Baseline -->
+  <rect x="192" y="592" width="416" height="18" rx="9" fill="#F8FAFC" opacity="0.88" />
+</svg>
