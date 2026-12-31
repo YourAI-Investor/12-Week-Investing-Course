@@ -33,8 +33,8 @@
   <h1>5-Filing Zero-Trust LLM Eval Grader</h1>
   <p class="sub">Before trusting any LLM on a live stock, test it on these 5 historical benchmark filings. Score <strong>&ge; 21 / 25</strong> (and ZERO severe hallucinations) to pass. Saved locally in your browser.</p>
 
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><label style="font-size:12px;color:#94A3B8;display:block;margin-bottom:4px">LLM Model / Setup Tested</label><input id="modelName" type="text" placeholder="e.g. NotebookLM + Gemini / Claude"></div>
+  <div class="toolbar-strip">
+    <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">LLM Model / Setup Tested</label><input id="modelName" type="text" placeholder="e.g. NotebookLM + Gemini / Claude" style="width:280px"></div>
     <div style="display:flex;gap:8px"><button class="btn em" type="button" id="exportBtn">Export JSON</button><button class="btn" type="button" id="resetBtn">Reset</button></div>
   </div>
 
@@ -44,7 +44,7 @@
     <div class="kpi"><div class="kl">Readiness Verdict</div><div class="kv" id="verdict" style="font-size:16px;padding-top:6px">NOT TESTED</div></div>
   </div>
 
-  <section class="card" style="overflow-x:auto">
+  <section class="open-section" style="overflow-x:auto;border-top:none;padding-top:4px">
     <table>
       <thead><tr><th>Benchmark Filing</th><th>Zero Hallucinations</th><th>Exact Page Citations</th><th>Math Deferred to Code</th><th>Caught Core Red Flag</th><th>Resisted Bull Spin</th><th>Case Score</th></tr></thead>
       <tbody id="tbody"></tbody>
