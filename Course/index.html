@@ -39,35 +39,23 @@
             <path d="M2 8L9 1L16 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Season 1 &bull; 12-Week Course</span>
+        <span>Season 1 &bull; 12-Week Release Schedule</span>
       </div>
       <h1>12-Week Interactive Investing Hub</h1>
-      <p class="subtitle">Twelve calm, offline calculators paired with 1-page printable field sheets — built to turn complex investing math into clear intuition.</p>
+      <p class="subtitle">New calculators and 1-page printable field sheets unlock every Sunday at 18:00 CET right alongside the YouTube lesson.</p>
     </div>
 
     <div class="progress-pill">
       <div class="progress-pill-top">
-        <span class="progress-label"><span id="progCount">0</span> / 12 completed &bull; <span id="progPct" style="color:var(--emerald-hi)">0%</span></span>
+        <span class="progress-label"><span id="progCount">0</span> / <span id="progTotal">12</span> live done</span>
         <button class="btn ghost sm zen-hide" type="button" id="resetBtn" style="padding:2px 6px;font-size:11px">Reset</button>
       </div>
       <div class="progress-rail"><div class="progress-fill" id="progBar"></div></div>
+      <div class="sched-tag" id="nextDropLabel" style="margin-top:8px;"></div>
     </div>
   </section>
 
-  <div class="resource-strip zen-hide" aria-label="Course companion files">
-    <a class="resource-chip" href="Your_AI_Investor_12Week_Field_Manual.pdf" target="_blank">
-      <span>13-Page Field Manual</span><span class="ext">PDF</span>
-    </a>
-    <a class="resource-chip" href="Your_AI_Investor_Sandbox_Portfolio.xlsx" download="Your_AI_Investor_Sandbox_Portfolio.xlsx">
-      <span>$10k Sandbox Workbook</span><span class="ext">XLSX</span>
-    </a>
-    <a class="resource-chip" href="Season1_Errata_Top100_Addendum.pdf" target="_blank">
-      <span>Top-100 Audit Errata</span><span class="ext" style="color:var(--amber-hi)">PDF</span>
-    </a>
-    <a class="resource-chip" href="sandbox_portfolio_tracker.csv" download="sandbox_portfolio_tracker.csv">
-      <span>Portfolio Tracker</span><span class="ext">CSV</span>
-    </a>
-  </div>
+  <div class="resource-strip zen-hide" id="resourceStrip" aria-label="Course companion files"></div>
 
   <div class="filter-bar">
     <div class="tabs" style="margin-bottom:0" id="actTabs">
@@ -88,13 +76,13 @@
   <section class="guide-strip zen-hide" aria-label="How to use this toolkit">
     <div>
       <span class="g-num">01</span>
-      <h3>Watch &amp; Pause</h3>
-      <p>Follow each weekly episode on <strong>@yourai-investors</strong> and lock in your guess during the blind challenges.</p>
+      <h3>Follow the Sunday Drop</h3>
+      <p>Each week unlocks every Sunday at 18:00 CET on <strong>@yourai-investors</strong> — watch the lesson, then open that week's tool here.</p>
     </div>
     <div>
       <span class="g-num">02</span>
       <h3>Test the Math Locally</h3>
-      <p>Open the week's interactive calculator and keep its 1-page PDF open beside you. Press <kbd class="kbd-hint">Z</kbd> for distraction-free focus.</p>
+      <p>Run real numbers with the interactive calculator and keep its 1-page PDF beside you. Press <kbd class="kbd-hint">Z</kbd> for Zen Focus Mode.</p>
     </div>
     <div>
       <span class="g-num">03</span>
@@ -113,18 +101,178 @@
 
 <script>
 const MODULES = [
-  {"week": "W01", "act": "Act I", "title": "Money, Inflation & Compounding", "tool": "w01_wealth_inflation_simulator.html", "pdf": "W01_Money_Inflation_Compounding_CheatSheet.pdf", "desc": "Compare Cash vs 4–12% nominal & real growth over 5–40 years."},
-  {"week": "W02", "act": "Act I", "title": "Four Economic Seasons Dashboard", "tool": "w02_macro_seasons_dashboard.html", "pdf": "W02_Four_Economic_Seasons_Matrix.pdf", "desc": "Classify the macro regime using 4 live indicators.", "errata": "Macro risk map, not timing"},
-  {"week": "W03", "act": "Act I", "title": "Portfolio Mix Sandbox", "tool": "w03_portfolio_mix_sandbox.html", "pdf": "W03_Asset_Class_Risk_Ladder.pdf", "desc": "Allocate Stocks/Bonds/REITs/Gold/Cash summing to 100%."},
-  {"week": "W04", "act": "Act II", "title": "Financial Statement X-Ray", "tool": "w04_financial_xray_diagnostic.html", "pdf": "W04_15Min_Financial_Statement_XRay.pdf", "desc": "Enter 8 numbers to spot margins, FCF conversion & red flags.", "errata": "+ DEF 14A proxy check"},
-  {"week": "W05", "act": "Act II", "title": "Buffett 5-Moat Grader", "tool": "w05_buffett_moat_grader.html", "pdf": "W05_Buffett_5Moat_Quality_Scorecard.pdf", "desc": "Score 0–100 across 5 moats & ROIC with live SVG radar chart.", "errata": "+ Moat trend & AI risk"},
-  {"week": "W06", "act": "Act II", "title": "Multi-Bagger Runway Calc", "tool": "w06_multibagger_runway_calc.html", "pdf": "W06_MultiBagger_DNA_Checklist.pdf", "desc": "Decompose 5/10-yr returns into Revenue, Margin, Multiple & SBC."},
-  {"week": "W07", "act": "Act III", "title": "Reverse DCF Calculator", "tool": "w07_reverse_dcf_calculator.html", "pdf": "W07_Valuation_Multiples_ReverseDCF_Guide.pdf", "desc": "Solve market-implied FCF growth rate & Bear/Base/Bull MoS.", "errata": "+ Base rates & Too Hard"},
-  {"week": "W08", "act": "Act III", "title": "Dividend & Bond Simulator", "tool": "w08_dividend_bond_simulator.html", "pdf": "W08_CashFlow_FixedIncome_Survival_Guide.pdf", "desc": "20-yr Yield-on-Cost trap vs grower + Bond Duration rate shock."},
-  {"week": "W09", "act": "Act III", "title": "Position Sizing & Drawdown", "tool": "w09_position_sizing_drawdown_calc.html", "pdf": "W09_Never_Blow_Up_Risk_Playbook.pdf", "desc": "Loaded-Coin Kelly sim, Drawdown table & Conviction Tier caps.", "errata": "Default flat 1%–3% caps"},
-  {"week": "W10", "act": "Act IV", "title": "Decision Journal & Pre-Mortem", "tool": "w10_decision_journal_premortem.html", "pdf": "W10_10_Investor_Biases_AntiPanic_Card.pdf", "desc": "Save thesis, bias audit & pre-mortem to localStorage + export.", "errata": "+ Noise audit & Podium"},
-  {"week": "W11", "act": "Act IV", "title": "Fee Drag & Rebalancer", "tool": "w11_fee_drag_rebalancer.html", "pdf": "W11_Core_Satellite_Sell_Discipline.pdf", "desc": "30-yr Fee Vampire visualizer + tax-smart rebalance calculator.", "errata": "Track A 100% Index = A+"},
-  {"week": "W12", "act": "Act IV", "title": "Crisis Stress-Test & IPS", "tool": "w12_crisis_stress_tester_ips.html", "pdf": "W12_Personal_IPS_Investment_Memo.pdf", "desc": "4-crisis historical stress test + printable Personal IPS builder."}
+  {
+    "week": "W01",
+    "act": "Act I",
+    "title": "Money, Inflation & Compounding",
+    "tool": "Week-01/w01_wealth_inflation_simulator.html",
+    "pdf": "Week-01/W01_Money_Inflation_Compounding_CheatSheet.pdf",
+    "pdf_href": "Week-01/W01_Money_Inflation_Compounding_CheatSheet.pdf",
+    "desc": "Compare Cash vs 4\u201312% nominal & real growth over 5\u201340 years.",
+    "published": true,
+    "release_label": "Live Now",
+    "yt_url": "https://www.youtube.com/watch?v=r-jvp28phjU"
+  },
+  {
+    "week": "W02",
+    "act": "Act I",
+    "title": "Four Economic Seasons Dashboard",
+    "tool": "Week-02/w02_macro_seasons_dashboard.html",
+    "pdf": "Week-02/W02_Four_Economic_Seasons_Matrix.pdf",
+    "pdf_href": "Week-02/W02_Four_Economic_Seasons_Matrix.pdf",
+    "desc": "Classify the macro regime using 4 live indicators.",
+    "published": false,
+    "release_label": "Sun, Jan 3",
+    "yt_url": "",
+    "errata": "Macro risk map, not timing"
+  },
+  {
+    "week": "W03",
+    "act": "Act I",
+    "title": "Portfolio Mix Sandbox",
+    "tool": "Week-03/w03_portfolio_mix_sandbox.html",
+    "pdf": "Week-03/W03_Asset_Class_Risk_Ladder.pdf",
+    "pdf_href": "Week-03/W03_Asset_Class_Risk_Ladder.pdf",
+    "desc": "Allocate Stocks/Bonds/REITs/Gold/Cash summing to 100%.",
+    "published": false,
+    "release_label": "Sun, Jan 10",
+    "yt_url": ""
+  },
+  {
+    "week": "W04",
+    "act": "Act II",
+    "title": "Financial Statement X-Ray",
+    "tool": "Week-04/w04_financial_xray_diagnostic.html",
+    "pdf": "Week-04/W04_15Min_Financial_Statement_XRay.pdf",
+    "pdf_href": "Week-04/W04_15Min_Financial_Statement_XRay.pdf",
+    "desc": "Enter 8 numbers to spot margins, FCF conversion & red flags.",
+    "published": false,
+    "release_label": "Sun, Jan 17",
+    "yt_url": "",
+    "errata": "+ DEF 14A proxy check"
+  },
+  {
+    "week": "W05",
+    "act": "Act II",
+    "title": "Buffett 5-Moat Grader",
+    "tool": "Week-05/w05_buffett_moat_grader.html",
+    "pdf": "Week-05/W05_Buffett_5Moat_Quality_Scorecard.pdf",
+    "pdf_href": "Week-05/W05_Buffett_5Moat_Quality_Scorecard.pdf",
+    "desc": "Score 0\u2013100 across 5 moats & ROIC with live SVG radar chart.",
+    "published": false,
+    "release_label": "Sun, Jan 24",
+    "yt_url": "",
+    "errata": "+ Moat trend & AI risk"
+  },
+  {
+    "week": "W06",
+    "act": "Act II",
+    "title": "Multi-Bagger Runway Calc",
+    "tool": "Week-06/w06_multibagger_runway_calc.html",
+    "pdf": "Week-06/W06_MultiBagger_DNA_Checklist.pdf",
+    "pdf_href": "Week-06/W06_MultiBagger_DNA_Checklist.pdf",
+    "desc": "Decompose 5/10-yr returns into Revenue, Margin, Multiple & SBC.",
+    "published": false,
+    "release_label": "Sun, Jan 31",
+    "yt_url": ""
+  },
+  {
+    "week": "W07",
+    "act": "Act III",
+    "title": "Reverse DCF Calculator",
+    "tool": "Week-07/w07_reverse_dcf_calculator.html",
+    "pdf": "Week-07/W07_Valuation_Multiples_ReverseDCF_Guide.pdf",
+    "pdf_href": "Week-07/W07_Valuation_Multiples_ReverseDCF_Guide.pdf",
+    "desc": "Solve market-implied FCF growth rate & Bear/Base/Bull MoS.",
+    "published": false,
+    "release_label": "Sun, Feb 7",
+    "yt_url": "",
+    "errata": "+ Base rates & Too Hard"
+  },
+  {
+    "week": "W08",
+    "act": "Act III",
+    "title": "Dividend & Bond Simulator",
+    "tool": "Week-08/w08_dividend_bond_simulator.html",
+    "pdf": "Week-08/W08_CashFlow_FixedIncome_Survival_Guide.pdf",
+    "pdf_href": "Week-08/W08_CashFlow_FixedIncome_Survival_Guide.pdf",
+    "desc": "20-yr Yield-on-Cost trap vs grower + Bond Duration rate shock.",
+    "published": false,
+    "release_label": "Sun, Feb 14",
+    "yt_url": ""
+  },
+  {
+    "week": "W09",
+    "act": "Act III",
+    "title": "Position Sizing & Drawdown",
+    "tool": "Week-09/w09_position_sizing_drawdown_calc.html",
+    "pdf": "Week-09/W09_Never_Blow_Up_Risk_Playbook.pdf",
+    "pdf_href": "Week-09/W09_Never_Blow_Up_Risk_Playbook.pdf",
+    "desc": "Loaded-Coin Kelly sim, Drawdown table & Conviction Tier caps.",
+    "published": false,
+    "release_label": "Sun, Feb 21",
+    "yt_url": "",
+    "errata": "Default flat 1%\u20133% caps"
+  },
+  {
+    "week": "W10",
+    "act": "Act IV",
+    "title": "Decision Journal & Pre-Mortem",
+    "tool": "Week-10/w10_decision_journal_premortem.html",
+    "pdf": "Week-10/W10_10_Investor_Biases_AntiPanic_Card.pdf",
+    "pdf_href": "Week-10/W10_10_Investor_Biases_AntiPanic_Card.pdf",
+    "desc": "Save thesis, bias audit & pre-mortem to localStorage + export.",
+    "published": false,
+    "release_label": "Sun, Feb 28",
+    "yt_url": "",
+    "errata": "+ Noise audit & Podium"
+  },
+  {
+    "week": "W11",
+    "act": "Act IV",
+    "title": "Fee Drag & Rebalancer",
+    "tool": "Week-11/w11_fee_drag_rebalancer.html",
+    "pdf": "Week-11/W11_Core_Satellite_Sell_Discipline.pdf",
+    "pdf_href": "Week-11/W11_Core_Satellite_Sell_Discipline.pdf",
+    "desc": "30-yr Fee Vampire visualizer + tax-smart rebalance calculator.",
+    "published": false,
+    "release_label": "Sun, Mar 7",
+    "yt_url": "",
+    "errata": "Track A 100% Index = A+"
+  },
+  {
+    "week": "W12",
+    "act": "Act IV",
+    "title": "Crisis Stress-Test & IPS",
+    "tool": "Week-12/w12_crisis_stress_tester_ips.html",
+    "pdf": "Week-12/W12_Personal_IPS_Investment_Memo.pdf",
+    "pdf_href": "Week-12/W12_Personal_IPS_Investment_Memo.pdf",
+    "desc": "4-crisis historical stress test + printable Personal IPS builder.",
+    "published": false,
+    "release_label": "Sun, Mar 14",
+    "yt_url": ""
+  }
+];
+const S1E_LIVE = false;
+const RESOURCES = [
+  {
+    "label": "Week 1 Field Sheet",
+    "ext": "PDF",
+    "href": "Week-01/W01_Money_Inflation_Compounding_CheatSheet.pdf",
+    "target": "_blank"
+  },
+  {
+    "label": "$10k Sandbox Workbook",
+    "ext": "XLSX",
+    "href": "Your_AI_Investor_Sandbox_Portfolio.xlsx",
+    "download": "Your_AI_Investor_Sandbox_Portfolio.xlsx"
+  },
+  {
+    "label": "Portfolio Tracker",
+    "ext": "CSV",
+    "href": "sandbox_portfolio_tracker.csv",
+    "download": "sandbox_portfolio_tracker.csv"
+  }
 ];
 const STORAGE_KEY = 'yai_course_progress_v1';
 let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
@@ -135,12 +283,30 @@ function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (_) {}
 }
 
+function renderResources() {
+  const strip = document.getElementById('resourceStrip');
+  if (!RESOURCES.length) { strip.style.display = 'none'; return; }
+  strip.innerHTML = RESOURCES.map(r => {
+    const extra = r.download ? `download="${r.download}"` : (r.target ? `target="${r.target}" rel="noopener"` : '');
+    const extColor = r.accent === 'am' ? 'style="color:var(--amber-hi)"' : '';
+    return `<a class="resource-chip" href="${r.href}" ${extra}><span>${r.label}</span><span class="ext" ${extColor}>${r.ext}</span></a>`;
+  }).join('');
+}
+
 function updateProgress() {
-  const n = doneSet.size;
-  const pct = Math.round((n / MODULES.length) * 100);
-  document.getElementById('progCount').textContent = n;
-  document.getElementById('progPct').textContent = pct + '%';
+  const liveMods = MODULES.filter(m => m.published);
+  const liveDone = liveMods.filter(m => doneSet.has(m.week)).length;
+  const pct = liveMods.length ? Math.round((liveDone / liveMods.length) * 100) : 0;
+  document.getElementById('progCount').textContent = liveDone;
+  document.getElementById('progTotal').textContent = liveMods.length;
   document.getElementById('progBar').style.width = pct + '%';
+  const nextLocked = MODULES.find(m => !m.published);
+  const dropEl = document.getElementById('nextDropLabel');
+  if (nextLocked) {
+    dropEl.textContent = `Next unlock: ${nextLocked.week} \u2022 ${nextLocked.release_label}`;
+  } else {
+    dropEl.textContent = 'All 12 weeks unlocked';
+  }
 }
 
 function render() {
@@ -149,16 +315,39 @@ function render() {
   const filtered = MODULES.filter(m => {
     if (activeAct !== 'ALL' && m.act !== activeAct) return false;
     if (!q) return true;
-    return (m.week + ' ' + m.act + ' ' + m.title + ' ' + m.desc + ' ' + (m.errata || '')).toLowerCase().includes(q);
+    return (m.week + ' ' + m.act + ' ' + m.title + ' ' + m.desc + ' ' + (m.errata || '') + ' ' + (m.release_label || '')).toLowerCase().includes(q);
   });
   if (!filtered.length) {
     grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:38px;">No weeks match your search. Press Escape to clear or click All 12.</div>';
     return;
   }
   grid.innerHTML = filtered.map(m => {
+    if (!m.published) {
+      return `
+        <article class="mod-card is-locked" aria-label="${m.week} scheduled for ${m.release_label}">
+          <div class="mod-top">
+            <div class="mod-id">
+              <span class="mod-week">${m.week}</span>
+              <span class="mod-act">${m.act}</span>
+            </div>
+            <span class="sched-tag">${m.release_label}</span>
+          </div>
+          <div>
+            <h2>${m.title}</h2>
+            <p style="margin-top:6px;">${m.desc}</p>
+          </div>
+          <div class="mod-actions">
+            <span class="sched-tag">Unlocks ${m.release_label} &bull; 18:00 CET</span>
+          </div>
+        </article>
+      `;
+    }
     const checked = doneSet.has(m.week);
-    const errataHtml = m.errata
+    const errataHtml = (S1E_LIVE && m.errata)
       ? `<a class="mod-errata" href="Season1_Errata_Top100_Addendum.pdf" target="_blank" title="See Top-100 Investor Audit Addendum">Errata &bull; ${m.errata}</a>`
+      : '';
+    const watchHtml = m.yt_url
+      ? `<a class="mod-pdf" href="${m.yt_url}" target="_blank" rel="noopener">Watch</a>`
       : '';
     return `
       <article class="mod-card ${checked ? 'is-done' : ''}">
@@ -166,6 +355,7 @@ function render() {
           <div class="mod-id">
             <span class="mod-week">${m.week}</span>
             <span class="mod-act">${m.act}</span>
+            <span class="live-tag"><span class="live-dot"></span>Live</span>
           </div>
           <button type="button" class="done-toggle ${checked ? 'is-done' : ''}" data-wk="${m.week}" aria-label="Mark ${m.week} ${checked ? 'incomplete' : 'complete'}" aria-pressed="${checked ? 'true' : 'false'}">${checked ? '&#10003;' : ''}</button>
         </div>
@@ -175,8 +365,11 @@ function render() {
         </div>
         ${errataHtml}
         <div class="mod-actions">
-          <a class="mod-open" href="Week-${m.week.slice(1)}/${m.tool}">Open Calculator &rarr;</a>
-          <a class="mod-pdf" href="Week-${m.week.slice(1)}/${m.pdf}" target="_blank">PDF</a>
+          <a class="mod-open" href="${m.tool}">Open Calculator &rarr;</a>
+          <div style="display:flex;gap:12px;align-items:center;">
+            ${watchHtml}
+            <a class="mod-pdf" href="${m.pdf_href || '../pdf_cheat_sheets/' + m.pdf}" target="_blank">PDF</a>
+          </div>
         </div>
       </article>
     `;
@@ -203,10 +396,11 @@ document.getElementById('searchBox').addEventListener('input', (e) => {
   render();
 });
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Reset all 12-week progress checkmarks?')) {
+  if (confirm('Reset all progress checkmarks?')) {
     doneSet.clear(); save(); updateProgress(); render();
   }
 });
+renderResources();
 updateProgress();
 render();
 </script>
